@@ -1,0 +1,16 @@
+{
+  "source": "id.bca/qris",
+  "kind": "expense",
+  "amount": "45500",
+  "currency": "IDR",
+  "occurredAt": "2026-12-07T12:30:01+07:00",
+  "channel": "QRIS Payment",
+  "reference": "0000000000000000000000ABC0000000001",
+  "counterparty": "TOKO CONTOH",
+  "instrument": "01",
+  "extras": {
+    "merchantLocation": "Kota Contoh, 00000, ID",
+    "acquirer": "Bank Contoh",
+    "status": "Successful"
+  }
+}

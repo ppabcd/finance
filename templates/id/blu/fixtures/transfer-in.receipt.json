@@ -1,0 +1,161 @@
+{
+  "kind": "transaction",
+  "from": "receipts@blubybcadigital.id",
+  "domain": "blubybcadigital.id",
+  "subject": "Info Transaksi Masuk ke blu Kamu",
+  "date": "Mon, 7 Dec 2026 09:24:02 +0700 (WIB)",
+  "nodes": [
+    {
+      "t": "Hai",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": ",",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Ada transaksi masuk ke rekening bluAccount kamu. Ini detailnya:",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Nominal Transfer",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Rp",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "1.250.000",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": ",00",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "ANDI CONTOH",
+      "row": 2,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "BCA",
+      "row": 2,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "bluAccount",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "0000 2222 3333",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Tgl & Jam Transaksi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "07 Des 2026 09:23:58 WIB",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Tipe Transaksi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "BI-FAST",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Cheers ✨,",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "#teamblu",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Perlu bantuan?",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Hubungi haloblu yang selalu siap buat kamu",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "0000 000",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "help@example.invalid",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "blu adalah aplikasi mobile banking dari BCA Digital.",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "blubybcadigital.id",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

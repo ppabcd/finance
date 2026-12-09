@@ -1,0 +1,10 @@
+{
+  "name": "finance-relay",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Email Worker that turns forwarded bank receipts into end-to-end encrypted deliveries for Finance.",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

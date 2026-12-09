@@ -1,0 +1,251 @@
+{
+  "kind": "transaction",
+  "from": "bca@bca.co.id",
+  "domain": "bca.co.id",
+  "subject": "Internet Transaction Journal",
+  "date": "Sat, 5 Dec 2026 07:00:15 +0700 (WIB)",
+  "nodes": [
+    {
+      "t": "Dear BUDI SANTOSO,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "You just made a transaction through myBCA.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Here are the details of your transaction :",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Status",
+      "row": 10,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 10,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Pocket Creation Successful",
+      "row": 10,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Date",
+      "row": 11,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 11,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "05 Dec 2026 07:00:12",
+      "row": 11,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Pocket Name",
+      "row": 12,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 12,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Pocket Contoh",
+      "row": 12,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Purpose",
+      "row": 13,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 13,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Holiday",
+      "row": 13,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Category",
+      "row": 14,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 14,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Shared Pocket",
+      "row": 14,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Source of Fund",
+      "row": 15,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 15,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "000 - 0** - **01",
+      "row": 15,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Pocket Account No.",
+      "row": 16,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 16,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "000 - 000 - 000 - 0000 - 0007",
+      "row": 16,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Initial Deposit",
+      "row": 17,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 17,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "IDR 500,000.00",
+      "row": 17,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Type",
+      "row": 18,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 18,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Pocket Transaction",
+      "row": 18,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Reference No.",
+      "row": 19,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 19,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000000000ABC0000000006",
+      "row": 19,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Please keep this email as proof of your transaction.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "If you did not make this transaction, please contact Halo BCA at 0000000.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Best Regards,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "PT Bank Central Asia Tbk",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "This email is generated automatically. Please do not send a response to this email.",
+      "row": 20,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "For inquiries and other banking information,",
+      "row": 20,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "please contact BCA",
+      "row": 20,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

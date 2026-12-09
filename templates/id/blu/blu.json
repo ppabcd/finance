@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "id.blu",
+  "bank": { "id": "blu", "name": "blu by BCA Digital", "country": "ID" },
+  "match": { "from": ["receipts@blubybcadigital.id"], "dkimDomain": "blubybcadigital.id" },
+  "locale": { "preset": "id-ID", "dateFormats": ["dd MMM yyyy HH:mm:ss"] },
+  "layout": {
+    "values": "following",
+    "labels": [
+      "Tipe Otentikasi", "MPAN", "Terminal ID (TID)", "RRN", "Source of Fund", "CPAN", "Merchant ID",
+      "Customer PAN (CPAN)", "Reff ID (RRN)", "Nominal Transfer sudah termasuk biaya admin"
+    ],
+    "stopAt": ["Cheers ✨,"],
+    "parties": { "columns": 3, "fromColumn": 0, "toColumn": 2 }
+  },
+  "variants": [
+    {
+      "id": "card",
+      "kind": "expense",
+      "subject": "^Transaksimu Pakai blu Berhasil!?$",
+      "requires": ["Total Bayar"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Total Bayar"] },
+        "foreignAmount": { "type": "money", "labelPattern": "^Nominal dalam (?<currency>[A-Z]{3})$", "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Tgl & Jam Transaksi"] },
+        "channel": { "type": "text", "labels": ["Tipe Transaksi"] },
+        "region": { "type": "text", "labels": ["Lokasi"], "optional": true },
+        "reference": { "type": "text", "labels": ["No. Ref blu"] },
+        "counterparty": { "type": "text", "party": "to", "line": 0 },
+        "card": { "type": "account", "party": "to", "line": 2 }
+      }
+    },
+    {
+      "id": "qris",
+      "kind": "expense",
+      "subject": "^Transaksimu Pakai blu Berhasil!?$",
+      "requires": ["Nominal Tagihan"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Total"] },
+        "billAmount": { "type": "money", "labels": ["Nominal Tagihan"] },
+        "occurredAt": { "type": "date", "labels": ["Tgl & Jam Transaksi"] },
+        "channel": { "type": "text", "labels": ["Tipe Transaksi"] },
+        "reference": { "type": "text", "labels": ["No. Ref blu"] },
+        "acquirer": { "type": "text", "labels": ["Nama Acquirer"], "optional": true, "empty": ["-"] },
+        "counterparty": { "type": "text", "party": "to", "line": 0 },
+        "counterpartyCity": { "type": "text", "party": "to", "line": 1, "optional": true }
+      }
+    },
+    {
+      "id": "transfer-out",
+      "kind": "transfer-out",
+      "subject": "^Transaksimu Pakai blu Berhasil!?$",
+      "requires": ["Biaya Admin"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal", "Nominal Transfer"] },
+        "fee": { "type": "money", "labels": ["Biaya Admin"] },
+        "discount": { "type": "money", "labels": ["bluRewards"], "optional": true },
+        "total": { "type": "money", "labels": ["Total"] },
+        "occurredAt": { "type": "date", "labels": ["Tgl & Jam Transaksi"] },
+        "channel": { "type": "text", "labels": ["Tipe Transaksi"] },
+        "reference": { "type": "text", "labels": ["No. Ref blu"] },
+        "counterparty": { "type": "text", "party": "to", "line": 0 },
+        "counterpartyBank": { "type": "text", "party": "to", "line": 1 },
+        "counterpartyAccount": { "type": "account", "party": "to", "line": 2 }
+      }
+    },
+    {
+      "id": "transfer-in",
+      "kind": "income",
+      "subject": "^Info Transaksi Masuk ke blu Kamu\\s*$",
+      "requires": ["Nominal Transfer"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal Transfer"] },
+        "occurredAt": { "type": "date", "labels": ["Tgl & Jam Transaksi"] },
+        "channel": { "type": "text", "labels": ["Tipe Transaksi"] },
+        "counterparty": { "type": "text", "party": "from", "line": 0 },
+        "counterpartyBank": { "type": "text", "party": "from", "line": 1 },
+        "account": { "type": "account", "party": "to", "line": 2 }
+      }
+    },
+    {
+      "id": "refund",
+      "kind": "refund",
+      "subject": "^Pengembalian Dana Berhasil$",
+      "requires": ["Nominal"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal"] },
+        "occurredAt": { "type": "date", "labels": ["Tgl & Jam Transaksi"] },
+        "channel": { "type": "text", "labels": ["Tipe Transaksi"] },
+        "region": { "type": "text", "labels": ["Lokasi"], "optional": true },
+        "reference": { "type": "text", "labels": ["No. Ref blu"] },
+        "counterparty": { "type": "text", "party": "from", "line": 0 },
+        "card": { "type": "account", "party": "from", "line": 2 }
+      }
+    }
+  ]
+}

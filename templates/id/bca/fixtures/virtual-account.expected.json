@@ -1,0 +1,17 @@
+{
+  "source": "id.bca/virtual-account",
+  "kind": "expense",
+  "amount": "150000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-04T21:00:00+07:00",
+  "channel": "Transfer to BCA Virtual Account",
+  "reference": "0000000000000000000000ABC0000000004",
+  "counterparty": "PT CONTOH / Tagihan Contoh",
+  "instrument": "01",
+  "extras": {
+    "billTotal": "150000 IDR",
+    "virtualAccountName": "BUDI SANTOSO",
+    "counterpartyAccount": "0001",
+    "status": "Successful"
+  }
+}

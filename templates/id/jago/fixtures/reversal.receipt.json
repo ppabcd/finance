@@ -1,0 +1,59 @@
+{
+  "kind": "transaction",
+  "from": "noreply@jago.com",
+  "domain": "jago.com",
+  "subject": "Money has been reversed",
+  "date": "Sat, 5 Dec 2026 09:00:30 +0700",
+  "nodes": [
+    {
+      "t": "Hi BUDI SANTOSO,"
+    },
+    {
+      "t": "Your outgoing transfer of"
+    },
+    {
+      "t": "Rp25.000"
+    },
+    {
+      "t": "to"
+    },
+    {
+      "t": "EXAMPLE *STORE"
+    },
+    {
+      "t": "has been reversed."
+    },
+    {
+      "t": "You can view the transaction history in your Pocket Details inside the Jago app."
+    },
+    {
+      "t": "From saving, transacting, to investing, do it all your way."
+    },
+    {
+      "t": "Enjoy managing your money with Jago, the way you want"
+    },
+    {
+      "t": "Need help?"
+    },
+    {
+      "t": "You can contact Tanya Jago at"
+    },
+    {
+      "t": "0000 000"
+    },
+    {
+      "t": "or"
+    },
+    {
+      "t": "help@example.invalid"
+    },
+    {
+      "t": "."
+    },
+    {
+      "t": "PT Bank Jago Tbk is licensed and supervised by Financial Services Authority (OJK), and also a member of LPS deposit insurance program."
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

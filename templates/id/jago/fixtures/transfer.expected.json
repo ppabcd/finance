@@ -1,0 +1,12 @@
+{
+  "source": "id.jago/transfer",
+  "kind": "transfer-out",
+  "amount": "1500000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-07T14:02:00+07:00",
+  "counterparty": "SITI CONTOH",
+  "instrument": "2222",
+  "extras": {
+    "counterpartyAccount": "3344"
+  }
+}

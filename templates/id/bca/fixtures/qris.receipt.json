@@ -1,0 +1,305 @@
+{
+  "kind": "transaction",
+  "from": "bca@bca.co.id",
+  "domain": "bca.co.id",
+  "subject": "Internet Transaction Journal",
+  "date": "Mon, 7 Dec 2026 12:30:05 +0700 (WIB)",
+  "nodes": [
+    {
+      "t": "Dear BUDI SANTOSO,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "You just made a transaction through myBCA.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Here are the details of your transaction :",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Status",
+      "row": 10,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 10,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Successful",
+      "row": 10,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Date",
+      "row": 11,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 11,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "07 Dec 2026 12:30:01",
+      "row": 11,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Type",
+      "row": 12,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 12,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "QRIS Payment",
+      "row": 12,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Payment to",
+      "row": 13,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 13,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "TOKO CONTOH",
+      "row": 13,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Merchant Location",
+      "row": 14,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 14,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Kota Contoh, 00000, ID",
+      "row": 14,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Acquirer",
+      "row": 15,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 15,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Bank Contoh",
+      "row": 15,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Merchant PAN",
+      "row": 16,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 16,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000001",
+      "row": 16,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Terminal ID",
+      "row": 17,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 17,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "A01",
+      "row": 17,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Source of Fund",
+      "row": 18,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 18,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "BUDI SANTOSO - 0000****01",
+      "row": 18,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Customer PAN",
+      "row": 19,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 19,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000002",
+      "row": 19,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Total Payment",
+      "row": 20,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 20,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "IDR 45,500.00",
+      "row": 20,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "RRN",
+      "row": 21,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 21,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "000000001",
+      "row": 21,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Reference No.",
+      "row": 22,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 22,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000000000ABC0000000001",
+      "row": 22,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Please keep this email as proof of your transaction.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "If you did not make this transaction, please contact Halo BCA at 0000000.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Best Regards,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "PT Bank Central Asia Tbk",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "This email is generated automatically. Please do not send a response to this email.",
+      "row": 23,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "For inquiries and other banking information,",
+      "row": 23,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "please contact BCA",
+      "row": 23,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

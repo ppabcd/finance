@@ -1,0 +1,18 @@
+{
+  "source": "id.bca/transfer-other-bank",
+  "kind": "transfer-out",
+  "amount": "1250000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-01T09:10:09+07:00",
+  "channel": "BI FAST",
+  "reference": "00000000ABCDEFGH00000000001",
+  "counterparty": "SITI CONTOH",
+  "instrument": "01",
+  "extras": {
+    "fee": "2500 IDR",
+    "counterpartyBank": "BANK CONTOH",
+    "counterpartyAccount": "2222",
+    "purpose": "Transfer of Wealth",
+    "status": "Successful"
+  }
+}

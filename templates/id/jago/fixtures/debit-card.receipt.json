@@ -1,0 +1,53 @@
+{
+  "kind": "transaction",
+  "from": "noreply@jago.com",
+  "domain": "jago.com",
+  "subject": "You have made a transaction using your debit card",
+  "date": "Fri, 4 Dec 2026 20:11:09 +0700",
+  "nodes": [
+    {
+      "t": "Hi BUDI SANTOSO,"
+    },
+    {
+      "t": "You have recently made a transaction of"
+    },
+    {
+      "t": "Rp64.900"
+    },
+    {
+      "t": "using your Jago debit card."
+    },
+    {
+      "t": "You can view the transaction history in your Pocket Details inside the Jago app."
+    },
+    {
+      "t": "From saving, transacting, to investing, do it all your way."
+    },
+    {
+      "t": "Enjoy managing your money with Jago, the way you want"
+    },
+    {
+      "t": "Need help?"
+    },
+    {
+      "t": "You can contact Tanya Jago at"
+    },
+    {
+      "t": "0000 000"
+    },
+    {
+      "t": "or"
+    },
+    {
+      "t": "help@example.invalid"
+    },
+    {
+      "t": "."
+    },
+    {
+      "t": "PT Bank Jago Tbk is licensed and supervised by Financial Services Authority (OJK), and also a member of LPS deposit insurance program."
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

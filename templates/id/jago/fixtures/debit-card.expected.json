@@ -1,0 +1,8 @@
+{
+  "source": "id.jago/debit-card",
+  "kind": "expense",
+  "amount": "64900",
+  "currency": "IDR",
+  "occurredAt": "2026-12-04T20:11:09+07:00",
+  "extras": {}
+}

@@ -1,0 +1,215 @@
+{
+  "kind": "transaction",
+  "from": "receipts@blubybcadigital.id",
+  "domain": "blubybcadigital.id",
+  "subject": "Transaksimu Pakai blu Berhasil!",
+  "date": "Thu, 3 Dec 2026 13:48:10 +0700 (WIB)",
+  "nodes": [
+    {
+      "t": "Hai",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": ",",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Terima kasih sudah menggunakan blu untuk transaksimu. Ini detail transaksi yang telah kamu lakukan:",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Total Bayar",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Rp",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "162.400",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": ",00",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 2,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "bluAccount",
+      "row": 2,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "EXAMPLE CLOUD",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Garuda x bluDebit Card",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "•••• •••• •••• 0001",
+      "row": 2,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nominal dalam USD",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "USD",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "10,00",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Tgl & Jam Transaksi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "03 Des 2026 13:48:07 WIB",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Tipe Transaksi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Debit Online",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Tipe Otentikasi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Transaksi tanpa OTP",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Lokasi",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Internasional",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "No. Ref blu",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "000000000002",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Cheers ✨,",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "#teamblu",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Perlu bantuan?",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Hubungi haloblu yang selalu siap buat kamu",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "0000 000",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "help@example.invalid",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "blu adalah aplikasi mobile banking dari BCA Digital.",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "blubybcadigital.id",
+      "row": 1,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

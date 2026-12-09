@@ -1,0 +1,18 @@
+{
+  "source": "id.bri/transfer-other-bank",
+  "kind": "transfer-out",
+  "amount": "1000000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-01T15:20:08+07:00",
+  "channel": "Transfer BI-FAST",
+  "reference": "000000000001",
+  "counterparty": "SITI CONTOH",
+  "instrument": "001",
+  "extras": {
+    "fee": "2500 IDR",
+    "total": "1002500 IDR",
+    "counterpartyBank": "BANK CONTOH",
+    "counterpartyAccount": "1122",
+    "purpose": "Transfer Dana"
+  }
+}

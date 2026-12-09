@@ -1,0 +1,14 @@
+{
+  "source": "id.blu/refund",
+  "kind": "refund",
+  "amount": "49900",
+  "currency": "IDR",
+  "occurredAt": "2026-12-02T07:39:09+07:00",
+  "channel": "Refund Debit Online",
+  "reference": "000000000004",
+  "counterparty": "EXAMPLE *STORE",
+  "instrument": "0001",
+  "extras": {
+    "region": "Internasional"
+  }
+}

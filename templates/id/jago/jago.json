@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "id.jago",
+  "bank": { "id": "jago", "name": "Bank Jago", "country": "ID" },
+  "match": { "from": ["noreply@jago.com"], "dkimDomain": "jago.com" },
+  "locale": {
+    "preset": "en-ID", "grouping": ".", "decimal": ",",
+    "dateFormats": ["dd MMMM yyyy HH:mm", "dd MMMM yyyy, HH:mm"]
+  },
+  "layout": { "values": "sameRow" },
+  "variants": [
+    {
+      "id": "transfer",
+      "kind": "transfer-out",
+      "subject": "^You have made a transfer\\W*$",
+      "requires": ["From", "To", "Amount"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Amount"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "counterparty": { "type": "text", "labels": ["To"], "line": 0 },
+        "counterpartyAccount": { "type": "account", "labels": ["To"], "line": 1 },
+        "account": { "type": "account", "labels": ["From"] }
+      }
+    },
+    {
+      "id": "payment",
+      "kind": "expense",
+      "subject": "^You have made a payment to .+$",
+      "requires": ["From", "To", "Amount"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Amount"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "counterparty": { "type": "text", "labels": ["To"], "line": 0 },
+        "account": { "type": "account", "labels": ["From"] }
+      }
+    },
+    {
+      "id": "partner",
+      "kind": "expense",
+      "subject": "^You have made a transaction via .+$",
+      "requires": ["Jago partner:"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Amount:"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date:", "Transaction Date"] },
+        "counterparty": { "type": "text", "labels": ["Jago partner:"] },
+        "account": { "type": "account", "labels": ["Source of fund:"] }
+      }
+    },
+    {
+      "id": "ewallet-topup",
+      "kind": "transfer-out",
+      "subject": "^You have done an e-Wallet top up\\W*$",
+      "requires": ["From:", "To:"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Amount:"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date", "Transaction Date:"] },
+        "counterpartyAccount": { "type": "account", "labels": ["To:"] },
+        "account": { "type": "account", "labels": ["From:"] }
+      }
+    },
+    {
+      "id": "debit-card",
+      "kind": "expense",
+      "subject": "^You have made a transaction using your debit card\\W*$",
+      "requires": ["You have recently made a transaction of"],
+      "layout": { "values": "following", "labels": ["using your Jago debit card."] },
+      "fields": {
+        "amount": { "type": "money", "labels": ["You have recently made a transaction of"] },
+        "occurredAt": { "type": "date", "header": "date" }
+      }
+    },
+    {
+      "id": "reversal",
+      "kind": "refund",
+      "subject": "^Money has been reversed\\W*$",
+      "requires": ["Your outgoing transfer of", "has been reversed."],
+      "layout": { "values": "following", "labels": ["has been reversed."] },
+      "fields": {
+        "amount": { "type": "money", "labels": ["Your outgoing transfer of"] },
+        "counterparty": { "type": "text", "labels": ["to"], "optional": true },
+        "occurredAt": { "type": "date", "header": "date" }
+      }
+    }
+  ]
+}

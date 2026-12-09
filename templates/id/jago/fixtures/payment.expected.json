@@ -1,0 +1,10 @@
+{
+  "source": "id.jago/payment",
+  "kind": "expense",
+  "amount": "35000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-08T12:15:00+07:00",
+  "counterparty": "TOKO CONTOH",
+  "instrument": "2222",
+  "extras": {}
+}

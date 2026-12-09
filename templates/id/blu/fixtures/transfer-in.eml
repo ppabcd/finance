@@ -1,0 +1,35 @@
+Content-Type: multipart/mixed; boundary="===============6219235876618299686=="
+MIME-Version: 1.0
+From: blu by BCA Digital <receipts@blubybcadigital.id>
+To: user@example.invalid
+Subject: Info Transaksi Masuk ke blu Kamu 
+Date: Mon, 7 Dec 2026 09:24:02 +0700 (WIB)
+
+--===============6219235876618299686==
+Content-Type: multipart/related; boundary="===============7053588839218590790=="
+MIME-Version: 1.0
+
+--===============7053588839218590790==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html><head><style>.mj-column-per-100{width:100%}</style></h=
+ead><body><table><tr><td><div class=3D"mj-column-per-100"><div>Hai</div><st=
+rong>BUDI SANTOSO</strong><div>,</div><div>Ada transaksi masuk ke rekening =
+bluAccount kamu. Ini detailnya:</div><div>Nominal Transfer</div><div><span>=
+Rp</span><span><span>1.250.000</span></span><span>,00</span></div><table><t=
+r><td><span>ANDI CONTOH</span><br><span>BCA</span><br></td><td><img src=3D"=
+https://example.invalid/arrow.png"></td><td><span>BUDI SANTOSO</span><br><s=
+pan>bluAccount</span><br><span>0000 2222 3333</span><br></td></tr></table><=
+div class=3D"mj-column-per-50"><div>Tgl & Jam Transaksi</div></div><div><di=
+v><span>07 Des 2026 09:23:58 WIB</span></div></div><div class=3D"mj-column-=
+per-50"><div>Tipe Transaksi</div></div><div><div><span>BI-FAST</span></div>=
+</div><div>Cheers =E2=9C=A8,</div><div>#teamblu</div><div>Perlu bantuan?</d=
+iv><div>Hubungi haloblu yang selalu siap buat kamu</div><a href=3D"tel:0000=
+">0000 000</a><a href=3D"mailto:help@example.invalid">help@example.invalid<=
+/a><div>blu adalah aplikasi mobile banking dari BCA Digital.</div><div>blub=
+ybcadigital.id</div></div></td></tr></table></body></html>
+--===============7053588839218590790==--
+
+--===============6219235876618299686==--

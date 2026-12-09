@@ -1,0 +1,15 @@
+{
+  "source": "id.blu/card",
+  "kind": "expense",
+  "amount": "162400",
+  "currency": "IDR",
+  "occurredAt": "2026-12-03T13:48:07+07:00",
+  "channel": "Debit Online",
+  "reference": "000000000002",
+  "counterparty": "EXAMPLE CLOUD",
+  "instrument": "0001",
+  "extras": {
+    "region": "Internasional",
+    "foreignAmount": "10 USD"
+  }
+}

@@ -1,0 +1,51 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bri.co.id>;
+       dmarc=pass (p=NONE) header.from=bri.co.id>
+From: Bank BRI <BankBRI@bri.co.id>
+To: user@example.invalid
+Subject: Pembelian QRIS Berhasil
+Date: Thu, 5 Mar 2026 12:00:40 +0700 (ICT)
+MIME-Version: 1.0
+Content-Type: text/html; charset=Cp1252
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><body><table><tr><td>&nbsp;</td></tr><tr><td>&nbsp;</t=
+d></tr><tr><td><div>Halo,</div><div>BUDI SANTOSO</div></td></tr><tr><td>&nb=
+sp;</td></tr><tr><td>Berikut ini adalah informasi transaksi yang telah Anda=
+ lakukan di Aplikasi BRImo.</td></tr><tr><td>&nbsp;</td></tr><tr><td><b>Tra=
+nsaksi Berhasil</b></td></tr><tr><td width=3D"45%">Tanggal</td><td width=3D=
+"5%"></td><td align=3D"right"><div>05 Mar 2026 | 12:00:37 WIB</div></td></t=
+r><tr><td width=3D"45%">Nomor Referensi</td><td width=3D"5%"></td><td align=
+=3D"right"><div>000000000003</div></td></tr><tr><td></td><td></td><td></td>=
+</tr><tr><td width=3D"45%">Sumber Dana</td><td width=3D"5%"></td><td align=
+=3D"right"><div>BUDI SANTOSO</div><div>0000 **** **** 001</div></td></tr><t=
+r><td width=3D"45%">Jenis Transaksi</td><td width=3D"5%"></td><td align=3D"=
+right"><div>Pembelian QRIS</div></td></tr><tr><td width=3D"45%">Nama Mercha=
+nt</td><td width=3D"5%"></td><td align=3D"right"><div>TOKO CONTOH</div></td=
+></tr><tr><td width=3D"45%">Lokasi Merchant</td><td width=3D"5%"></td><td a=
+lign=3D"right"><div>KOTA CONTOH</div></td></tr><tr><td width=3D"45%">Nama P=
+enerbit</td><td width=3D"5%"></td><td align=3D"right"><div>BANK BRI</div></=
+td></tr><tr><td width=3D"45%">Nama Acquirer</td><td width=3D"5%"></td><td a=
+lign=3D"right"><div>Bank Contoh</div></td></tr><tr><td width=3D"45%">Nomor =
+Invoice</td><td width=3D"5%"></td><td align=3D"right"><div>0AB0000ABC0AB000=
+0ABC</div></td></tr><tr><td width=3D"45%">Kode PAN Pelanggan</td><td width=
+=3D"5%"></td><td align=3D"right"><div>0000000000000000001</div></td></tr><t=
+r><td width=3D"45%">Merchant PAN</td><td width=3D"5%"></td><td align=3D"rig=
+ht"><div>000000000000000001</div></td></tr><tr><td width=3D"45%">ID Termina=
+l</td><td width=3D"5%"></td><td align=3D"right"><div>000001</div></td></tr>=
+<tr><td width=3D"45%">Catatan</td><td width=3D"5%"></td><td align=3D"right"=
+></td></tr><tr><td></td><td></td><td></td></tr><tr><td width=3D"45%">Nomina=
+l</td><td width=3D"5%"></td><td align=3D"right"><div>Rp27.000</div></td></t=
+r><tr><td width=3D"45%">Nominal Tip</td><td width=3D"5%"></td><td align=3D"=
+right"><div>Rp0</div></td></tr><tr><td width=3D"45%">Biaya Admin</td><td wi=
+dth=3D"5%"></td><td align=3D"right"><div>Rp0</div></td></tr><tr><td><div>Ap=
+abila terdapat pertanyaan silakan menghubungi Call Center BRI di 0000 atau<=
+/div><div>+00-00-0000000</div><div>jika Anda berada di luar negeri,</div><d=
+iv>Dengan senang hati kami akan melayani Anda</div><div>Terima Kasih</div><=
+div>Hormat Kami,</div><div>Bank BRI</div></td></tr><tr><td>Download Aplikas=
+i BRImo</td><td></td><td>Hubungi Kami</td></tr><tr><td></td><td></td><td><d=
+iv>Call Center BRI</div><div>0000</div><div>Email BRI</div><div>help@exampl=
+e.invalid</div></td></tr><tr><td><div>Surat ini dihasilkan oleh komputer da=
+n tidak memerlukan tanda tangan.</div><div>=A9 2026 PT.Bank Contoh Indonesi=
+a (Persero) Tbk.</div></td></tr></table></body></html>

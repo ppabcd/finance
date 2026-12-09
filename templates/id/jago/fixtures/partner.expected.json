@@ -1,0 +1,10 @@
+{
+  "source": "id.jago/partner",
+  "kind": "expense",
+  "amount": "50000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-02T10:00:00+07:00",
+  "counterparty": "Mitra",
+  "instrument": "2222",
+  "extras": {}
+}

@@ -1,0 +1,15 @@
+{
+  "source": "id.bca/transfer-bca",
+  "kind": "transfer-out",
+  "amount": "300000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-02T19:45:27+07:00",
+  "channel": "Transfer to BCA Account",
+  "reference": "0000000000000000000000ABC0000000002",
+  "counterparty": "ANDI CONTOH",
+  "instrument": "01",
+  "extras": {
+    "counterpartyAccount": "1122",
+    "status": "Successful"
+  }
+}

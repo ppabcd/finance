@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "id": "id.bca",
+  "bank": { "id": "bca", "name": "BCA (myBCA)", "country": "ID" },
+  "match": { "from": ["bca@bca.co.id"], "dkimDomain": "bca.co.id" },
+  "locale": { "preset": "en-ID", "dateFormats": ["dd MMM yyyy HH:mm:ss"] },
+  "layout": { "values": "sameRow" },
+  "variants": [
+    {
+      "id": "qris",
+      "kind": "expense",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Payment to", "Merchant PAN"],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Successful"] },
+        "amount": { "type": "money", "labels": ["Total Payment"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transaction Type"] },
+        "counterparty": { "type": "text", "labels": ["Payment to"] },
+        "merchantLocation": { "type": "text", "labels": ["Merchant Location"], "optional": true },
+        "acquirer": { "type": "text", "labels": ["Acquirer"], "optional": true },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    },
+    {
+      "id": "transfer-other-bank",
+      "kind": "transfer-out",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Beneficiary Bank", "Beneficiary Account No."],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Successful"] },
+        "amount": { "type": "money", "labels": ["Amount"] },
+        "fee": { "type": "money", "labels": ["Fee"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transfer Method", "Transfer Type"] },
+        "counterparty": { "type": "text", "labels": ["Beneficiary Name"] },
+        "counterpartyBank": { "type": "text", "labels": ["Beneficiary Bank"] },
+        "counterpartyAccount": { "type": "account", "labels": ["Beneficiary Account No."] },
+        "remarks": { "type": "text", "labels": ["Remarks"], "optional": true, "empty": ["-"] },
+        "purpose": { "type": "text", "labels": ["Transaction Purpose"], "optional": true },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    },
+    {
+      "id": "transfer-bca",
+      "kind": "transfer-out",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Source Currency", "Beneficiary Account"],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Successful"] },
+        "amount": { "type": "money", "labels": ["Amount", "Transfer Amount"] },
+        "targetAmount": { "type": "money", "labels": ["Target Amount"], "optional": true },
+        "exchangeRate": { "type": "text", "labels": ["Exchange Rate"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transfer Type"] },
+        "counterparty": { "type": "text", "labels": ["Beneficiary Name"] },
+        "counterpartyAccount": { "type": "account", "labels": ["Beneficiary Account"] },
+        "remarks": { "type": "text", "labels": ["Remarks"], "optional": true, "empty": ["-"] },
+        "purpose": { "type": "text", "labels": ["Transaction Purpose"], "optional": true },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    },
+    {
+      "id": "virtual-account",
+      "kind": "expense",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["BCA Virtual Account No."],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Successful"] },
+        "amount": { "type": "money", "labels": ["Total Payment"] },
+        "billTotal": { "type": "money", "labels": ["Bill Total"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transfer Type"] },
+        "counterparty": { "type": "text", "labels": ["Company/Product Name"] },
+        "virtualAccountName": { "type": "text", "labels": ["Name"], "optional": true },
+        "counterpartyAccount": { "type": "account", "labels": ["BCA Virtual Account No."] },
+        "description": { "type": "text", "labels": ["Description"], "optional": true, "empty": ["-"] },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    },
+    {
+      "id": "pocket",
+      "kind": "transfer-out",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Source Pocket"],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Transfer Pocket Successful", "Successful"] },
+        "amount": { "type": "money", "labels": ["Amount"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transaction Type"] },
+        "counterparty": { "type": "text", "labels": ["Beneficiary Name"] },
+        "counterpartyAccount": { "type": "account", "labels": ["Beneficiary Account"] },
+        "sourcePocket": { "type": "text", "labels": ["Source Pocket"] },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source Pocket Account No."] }
+      }
+    },
+    {
+      "id": "pocket-create",
+      "kind": "transfer-out",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Initial Deposit"],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Pocket Creation Successful", "Successful"] },
+        "amount": { "type": "money", "labels": ["Initial Deposit"] },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transaction Type"] },
+        "counterparty": { "type": "text", "labels": ["Pocket Name"] },
+        "counterpartyAccount": { "type": "account", "labels": ["Pocket Account No."] },
+        "reference": { "type": "text", "labels": ["Reference No."] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    },
+    {
+      "id": "lifestyle",
+      "kind": "expense",
+      "subject": "^Internet Transaction Journal$",
+      "requires": ["Partner Name"],
+      "fields": {
+        "status": { "type": "text", "labels": ["Status"], "oneOf": ["Successful"] },
+        "amount": { "type": "money", "labels": ["Total Payment"] },
+        "price": { "type": "money", "labels": ["Amount"], "optional": true },
+        "fee": { "type": "money", "labels": ["Admin Fees"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Transaction Date"] },
+        "channel": { "type": "text", "labels": ["Transaction Type"] },
+        "counterparty": { "type": "text", "labels": ["Partner Name"] },
+        "productDetails": { "type": "text", "labels": ["Product Details"], "optional": true },
+        "orderId": { "type": "text", "labels": ["Order ID Partner"], "optional": true },
+        "reference": { "type": "text", "labels": ["Reference Number"] },
+        "account": { "type": "account", "labels": ["Source of Fund"] }
+      }
+    }
+  ]
+}

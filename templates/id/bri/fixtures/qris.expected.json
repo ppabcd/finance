@@ -1,0 +1,16 @@
+{
+  "source": "id.bri/qris",
+  "kind": "expense",
+  "amount": "18000",
+  "currency": "IDR",
+  "occurredAt": "2026-10-09T19:45:12+07:00",
+  "channel": "QRIS Bayar",
+  "reference": "000000000004",
+  "counterparty": "WARUNG CONTOH",
+  "instrument": "001",
+  "extras": {
+    "fee": "0 IDR",
+    "merchantLocation": "Kota Contoh",
+    "acquirer": "Bank Contoh"
+  }
+}

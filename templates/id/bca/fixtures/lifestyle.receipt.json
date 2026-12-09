@@ -1,0 +1,305 @@
+{
+  "kind": "transaction",
+  "from": "bca@bca.co.id",
+  "domain": "bca.co.id",
+  "subject": "Internet Transaction Journal",
+  "date": "Sun, 6 Dec 2026 16:40:22 +0700 (WIB)",
+  "nodes": [
+    {
+      "t": "Dear BUDI SANTOSO,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "You just made a transaction through myBCA.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Here are the details of your transaction :",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Status",
+      "row": 10,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 10,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Successful",
+      "row": 10,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Date",
+      "row": 11,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 11,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "06 Dec 2026 16:40:19",
+      "row": 11,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Transaction Type",
+      "row": 12,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 12,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Lifestyle",
+      "row": 12,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Partner Name",
+      "row": 13,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 13,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Mitra Contoh",
+      "row": 13,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Source of Fund",
+      "row": 14,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 14,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000****01 - BUDI SANTOSO - IDR/TAHAPAN",
+      "row": 14,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Amount",
+      "row": 15,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 15,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "IDR 75,000.00",
+      "row": 15,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Admin Fees",
+      "row": 16,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 16,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "IDR 0.00",
+      "row": 16,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Total Payment",
+      "row": 17,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 17,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "IDR 75,000.00",
+      "row": 17,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Product Details",
+      "row": 18,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 18,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Tiket Contoh 2pc Kategori Umum x 1",
+      "row": 18,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Order ID Partner",
+      "row": 19,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 19,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "00000000001",
+      "row": 19,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Reference Number",
+      "row": 20,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 20,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000000000ABC0000000007",
+      "row": 20,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Notes",
+      "row": 21,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": ":",
+      "row": 21,
+      "col": 1,
+      "cols": 3
+    },
+    {
+      "t": "Show this QR code at the counter",
+      "row": 21,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "NO REFUND AFTER PURCHASE.",
+      "row": 21,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "TOKO CONTOH - CABANG CONTOH",
+      "row": 21,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "CODE: 0000000000000001",
+      "row": 21,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Please keep this email as proof of your transaction.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "If you did not make this transaction, please contact Halo BCA at 0000000.",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "Best Regards,",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "PT Bank Central Asia Tbk",
+      "row": 9,
+      "col": 0,
+      "cols": 0
+    },
+    {
+      "t": "This email is generated automatically. Please do not send a response to this email.",
+      "row": 22,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "For inquiries and other banking information,",
+      "row": 22,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "please contact BCA",
+      "row": 22,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

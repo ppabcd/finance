@@ -1,0 +1,16 @@
+{
+  "source": "id.bca/pocket",
+  "kind": "transfer-out",
+  "amount": "200000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-05T07:20:12+07:00",
+  "channel": "Pocket Transaction",
+  "reference": "0000000000000000000000ABC0000000005",
+  "counterparty": "BUDI SANTOSO",
+  "instrument": "01",
+  "extras": {
+    "counterpartyAccount": "5566",
+    "sourcePocket": "Pocket Contoh",
+    "status": "Transfer Pocket Successful"
+  }
+}

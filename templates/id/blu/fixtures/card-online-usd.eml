@@ -1,0 +1,43 @@
+Content-Type: multipart/mixed; boundary="===============7075752120958723555=="
+MIME-Version: 1.0
+From: blu by BCA Digital <receipts@blubybcadigital.id>
+To: user@example.invalid
+Subject: Transaksimu Pakai blu Berhasil!
+Date: Thu, 3 Dec 2026 13:48:10 +0700 (WIB)
+
+--===============7075752120958723555==
+Content-Type: multipart/related; boundary="===============7122593718846684012=="
+MIME-Version: 1.0
+
+--===============7122593718846684012==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html><head><style>.mj-column-per-100{width:100%}</style></h=
+ead><body><table><tr><td><div class=3D"mj-column-per-100"><div>Hai</div><st=
+rong>BUDI SANTOSO</strong><div>,</div><div>Terima kasih sudah menggunakan b=
+lu untuk transaksimu. Ini detail transaksi yang telah kamu lakukan:</div><d=
+iv>Total Bayar</div><div><span>Rp</span><span><span>162.400</span></span><s=
+pan>,00</span></div><table><tr><td><span>BUDI SANTOSO</span><br><span>bluAc=
+count</span><br></td><td><img src=3D"https://example.invalid/arrow.png"></t=
+d><td><span>EXAMPLE CLOUD</span><br><span>Garuda x bluDebit Card</span><br>=
+<span>=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2 =E2=80=A2=E2=80=A2=E2=80=A2=E2=
+=80=A2 =E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2 0001</span><br></td></tr></tabl=
+e><div class=3D"mj-column-per-50"><div>Nominal dalam USD</div></div><div><d=
+iv><span>USD</span><span>10,00</span></div></div><div class=3D"mj-column-pe=
+r-50"><div>Tgl & Jam Transaksi</div></div><div><div><span>03 Des 2026 13:48=
+:07 WIB</span></div></div><div class=3D"mj-column-per-50"><div>Tipe Transak=
+si</div></div><div><div><span>Debit Online</span></div></div><div class=3D"=
+mj-column-per-50"><div>Tipe Otentikasi</div></div><div><div><span>Transaksi=
+ tanpa OTP</span></div></div><div class=3D"mj-column-per-50"><div>Lokasi</d=
+iv></div><div><div><span>Internasional</span></div></div><div class=3D"mj-c=
+olumn-per-50"><div>No. Ref blu</div></div><div><div><span>000000000002</spa=
+n></div></div><div>Cheers =E2=9C=A8,</div><div>#teamblu</div><div>Perlu ban=
+tuan?</div><div>Hubungi haloblu yang selalu siap buat kamu</div><a href=3D"=
+tel:0000">0000 000</a><a href=3D"mailto:help@example.invalid">help@example.=
+invalid</a><div>blu adalah aplikasi mobile banking dari BCA Digital.</div><=
+div>blubybcadigital.id</div></div></td></tr></table></body></html>
+--===============7122593718846684012==--
+
+--===============7075752120958723555==--

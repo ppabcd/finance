@@ -1,0 +1,18 @@
+{
+  "source": "id.bca/transfer-bca",
+  "kind": "transfer-out",
+  "amount": "1650000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-03T08:05:41+07:00",
+  "channel": "Transfer to BCA Account",
+  "reference": "0000000000000000000000ABC0000000003",
+  "counterparty": "BUDI SANTOSO",
+  "instrument": "01",
+  "extras": {
+    "counterpartyAccount": "3344",
+    "targetAmount": "100 USD",
+    "exchangeRate": "USD 1.00 = IDR 16,500.00",
+    "purpose": "Transfer of Wealth",
+    "status": "Successful"
+  }
+}

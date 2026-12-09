@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "id.bri",
+  "bank": { "id": "bri", "name": "BRI (BRImo)", "country": "ID" },
+  "match": { "from": ["bankbri@bri.co.id"], "dkimDomain": "bri.co.id" },
+  "locale": { "preset": "id-ID", "dateFormats": ["dd MMMM yyyy, HH:mm:ss", "dd MMM yyyy, HH:mm:ss"] },
+  "layout": { "values": "sameRow" },
+  "variants": [
+    {
+      "id": "transfer-other-bank",
+      "kind": "transfer-out",
+      "subject": "^Pemindahan Dana Bank Lain Dalam Negeri$",
+      "requires": ["Nama Tujuan", "Nominal", "Total"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal"] },
+        "fee": { "type": "money", "labels": ["Biaya Admin"], "optional": true },
+        "total": { "type": "money", "labels": ["Total"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Tanggal"] },
+        "channel": { "type": "text", "labels": ["Jenis Transaksi"] },
+        "reference": { "type": "text", "labels": ["Nomor Referensi"] },
+        "counterparty": { "type": "text", "labels": ["Nama Tujuan"] },
+        "counterpartyBank": { "type": "text", "labels": ["Bank Tujuan"], "optional": true },
+        "counterpartyAccount": { "type": "account", "labels": ["Nomor Tujuan"] },
+        "recipientAlias": { "type": "text", "labels": ["Alias Penerima"], "optional": true, "empty": ["-"] },
+        "note": { "type": "text", "labels": ["Catatan"], "optional": true, "empty": ["-"] },
+        "purpose": { "type": "text", "labels": ["Tujuan Transaksi"], "optional": true, "empty": ["-"] },
+        "account": { "type": "account", "labels": ["Sumber Dana"], "line": 1 }
+      }
+    },
+    {
+      "id": "transfer-bri",
+      "kind": "transfer-out",
+      "subject": "^Pemindahan Dana Sesama Rekening BRI$",
+      "requires": ["Nama Tujuan", "Nominal", "Total"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal"] },
+        "fee": { "type": "money", "labels": ["Biaya Admin"], "optional": true },
+        "total": { "type": "money", "labels": ["Total"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Tanggal"] },
+        "channel": { "type": "text", "labels": ["Jenis Transaksi"] },
+        "reference": { "type": "text", "labels": ["Nomor Referensi"] },
+        "counterparty": { "type": "text", "labels": ["Nama Tujuan"] },
+        "counterpartyBank": { "type": "text", "labels": ["Bank Tujuan"], "optional": true },
+        "counterpartyAccount": { "type": "account", "labels": ["Nomor Tujuan"] },
+        "recipientAlias": { "type": "text", "labels": ["Alias Penerima"], "optional": true, "empty": ["-"] },
+        "note": { "type": "text", "labels": ["Catatan"], "optional": true, "empty": ["-"] },
+        "purpose": { "type": "text", "labels": ["Tujuan Transaksi"], "optional": true, "empty": ["-"] },
+        "account": { "type": "account", "labels": ["Sumber Dana"], "line": 1 }
+      }
+    },
+    {
+      "id": "qris",
+      "kind": "expense",
+      "subject": "^Pembelian QRIS Berhasil$",
+      "requires": ["Nama Merchant", "Nama Pengakuisisi"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal"] },
+        "fee": { "type": "money", "labels": ["Biaya Admin"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Tanggal Transaksi"] },
+        "channel": { "type": "text", "labels": ["Jenis Transaksi"] },
+        "reference": { "type": "text", "labels": ["Nomor Referensi"] },
+        "counterparty": { "type": "text", "labels": ["Nama Merchant"] },
+        "merchantLocation": { "type": "text", "labels": ["Lokasi Merchant"], "optional": true },
+        "acquirer": { "type": "text", "labels": ["Nama Pengakuisisi"], "optional": true },
+        "note": { "type": "text", "labels": ["Catatan"], "optional": true, "empty": ["-"] },
+        "account": { "type": "account", "labels": ["Rekening Sumber Dana"] }
+      }
+    },
+    {
+      "id": "qris-legacy",
+      "kind": "expense",
+      "subject": "^Pembelian QRIS Berhasil$",
+      "requires": ["Nama Merchant", "Nama Acquirer"],
+      "fields": {
+        "amount": { "type": "money", "labels": ["Nominal"] },
+        "tip": { "type": "money", "labels": ["Nominal Tip"], "optional": true },
+        "fee": { "type": "money", "labels": ["Biaya Admin"], "optional": true },
+        "occurredAt": { "type": "date", "labels": ["Tanggal"] },
+        "channel": { "type": "text", "labels": ["Jenis Transaksi"] },
+        "reference": { "type": "text", "labels": ["Nomor Referensi"] },
+        "counterparty": { "type": "text", "labels": ["Nama Merchant"] },
+        "merchantLocation": { "type": "text", "labels": ["Lokasi Merchant"], "optional": true },
+        "acquirer": { "type": "text", "labels": ["Nama Acquirer"], "optional": true },
+        "note": { "type": "text", "labels": ["Catatan"], "optional": true, "empty": ["-"] },
+        "account": { "type": "account", "labels": ["Sumber Dana"], "line": 1 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+.build/
+dist/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+node_modules/
+.DS_Store
+# Secrets never belong here: keys and tokens live in the Keychain.
+*.pem
+*.p12
+*.key
+.env*
+
+# Personal signing identity, see signing.local.example
+signing.local

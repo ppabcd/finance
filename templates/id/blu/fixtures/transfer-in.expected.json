@@ -1,0 +1,13 @@
+{
+  "source": "id.blu/transfer-in",
+  "kind": "income",
+  "amount": "1250000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-07T09:23:58+07:00",
+  "channel": "BI-FAST",
+  "counterparty": "ANDI CONTOH",
+  "instrument": "3333",
+  "extras": {
+    "counterpartyBank": "BCA"
+  }
+}

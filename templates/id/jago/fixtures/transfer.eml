@@ -1,0 +1,29 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@jago.com>;
+       dmarc=pass (p=NONE) header.from=jago.com>
+From: Jago <noreply@jago.com>
+To: user@example.invalid
+Subject: =?UTF-8?Q?You_have_made_a_transfer=F0=9F=92=B8?=
+Date: Mon, 7 Dec 2026 14:02:10 +0700
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style>.label{color:#666}</style></head><body><p=
+>Hi BUDI SANTOSO,</p><p>Thank you for trusting Jago! You have transferred s=
+ome money and here are the details:</p><table><tr><td>Transaction Summary</=
+td><td></td><td></td></tr><tr><td class=3D"label">From</td><td class=3D"val=
+ue"><div>Kantong Utama =E2=80=A2 000011112222</div></td></tr><tr><td class=
+=3D"label">To</td><td class=3D"value"><div>SITI CONTOH</div><div>BANK CONTO=
+H =E2=80=A2 0000333344</div></td></tr><tr><td class=3D"label">Amount</td><t=
+d class=3D"value"><div>Rp1.500.000</div></td></tr><tr><td class=3D"label">T=
+ransaction Date</td><td class=3D"value"><div>07 December 2026 14:02 WIB</di=
+v></td></tr></table><p>You can view the transaction history in your Pocket =
+Details inside the Jago app.</p><p>From saving, transacting, to investing, =
+do it all your way.</p><p>Enjoy managing your money with Jago, the way you =
+want</p><p>Need help?</p><p>You can contact Tanya Jago at</p><a href=3D"tel=
+:0000">0000 000</a><span>or</span><a href=3D"mailto:help@example.invalid">h=
+elp@example.invalid</a><span>.</span><p>PT Bank Jago Tbk is licensed and su=
+pervised by Financial Services Authority (OJK), and also a member of LPS de=
+posit insurance program.</p></body></html>

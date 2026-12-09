@@ -1,0 +1,44 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bri.co.id>;
+       dmarc=pass (p=NONE) header.from=bri.co.id>
+From: Bank BRI <BankBRI@bri.co.id>
+To: user@example.invalid
+Subject: Pemindahan Dana Sesama Rekening BRI
+Date: Wed, 2 Dec 2026 08:05:59 +0700 (ICT)
+MIME-Version: 1.0
+Content-Type: text/html; charset=Cp1252
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><body><table><tr><td>&nbsp;</td></tr><tr><td>&nbsp;</t=
+d></tr><tr><td><div>Halo,</div><div>BUDI SANTOSO</div></td></tr><tr><td>&nb=
+sp;</td></tr><tr><td>Berikut ini adalah informasi transaksi yang telah Anda=
+ lakukan di Aplikasi BRImo.</td></tr><tr><td>&nbsp;</td></tr><tr><td><b>Tra=
+nsaksi Berhasil</b></td></tr><tr><td width=3D"45%">Tanggal</td><td width=3D=
+"5%"></td><td align=3D"right"><div>02 Dec 2026 | 08:05:56 WIB</div></td></t=
+r><tr><td width=3D"45%">Nomor Referensi</td><td width=3D"5%"></td><td align=
+=3D"right"><div>000000000002</div></td></tr><tr><td></td><td></td><td></td>=
+</tr><tr><td width=3D"45%">Sumber Dana</td><td width=3D"5%"></td><td align=
+=3D"right"><div>BUDI SANTOSO</div><div>0000 **** **** 001</div></td></tr><t=
+r><td width=3D"45%">Jenis Transaksi</td><td width=3D"5%"></td><td align=3D"=
+right"><div>Transfer Sesama BRI</div></td></tr><tr><td width=3D"45%">Bank T=
+ujuan</td><td width=3D"5%"></td><td align=3D"right"><div>BANK BRI</div></td=
+></tr><tr><td width=3D"45%">Nomor Tujuan</td><td width=3D"5%"></td><td alig=
+n=3D"right"><div>0000 0000 1111 222</div></td></tr><tr><td width=3D"45%">Na=
+ma Tujuan</td><td width=3D"5%"></td><td align=3D"right"><div>ANDI CONTOH</d=
+iv></td></tr><tr><td width=3D"45%">Catatan</td><td width=3D"5%"></td><td al=
+ign=3D"right"></td></tr><tr><td></td><td></td><td></td></tr><tr><td width=
+=3D"45%">Nominal</td><td width=3D"5%"></td><td align=3D"right"><div>Rp150.0=
+00</div></td></tr><tr><td width=3D"45%">Biaya Admin</td><td width=3D"5%"></=
+td><td align=3D"right"><div>Rp0</div></td></tr><tr><td></td><td></td><td></=
+td></tr><tr><td width=3D"45%">Total</td><td width=3D"5%"></td><td align=3D"=
+right"><div>Rp150.000</div></td></tr><tr><td><div>Apabila terdapat pertanya=
+an silakan menghubungi Call Center BRI di 0000 atau</div><div>+00-00-000000=
+0</div><div>jika Anda berada di luar negeri,</div><div>Dengan senang hati k=
+ami akan melayani Anda</div><div>Terima Kasih</div><div>Hormat Kami,</div><=
+div>Bank BRI</div></td></tr><tr><td>Download Aplikasi BRImo</td><td></td><t=
+d>Hubungi Kami</td></tr><tr><td></td><td></td><td><div>Call Center BRI</div=
+><div>0000</div><div>Email BRI</div><div>help@example.invalid</div></td></t=
+r><tr><td><div>Surat ini dihasilkan oleh komputer dan tidak memerlukan tand=
+a tangan.</div><div>=A9 2026 PT.Bank Contoh Indonesia (Persero) Tbk.</div><=
+/td></tr></table></body></html>

@@ -1,0 +1,17 @@
+{
+  "source": "id.blu/transfer-out",
+  "kind": "transfer-out",
+  "amount": "750000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-01T17:18:17+07:00",
+  "channel": "BI-FAST",
+  "reference": "0000 0000 0000 0003",
+  "counterparty": "SITI CONTOH",
+  "extras": {
+    "fee": "2500 IDR",
+    "discount": "-2500 IDR",
+    "total": "750000 IDR",
+    "counterpartyBank": "BCA",
+    "counterpartyAccount": "1122"
+  }
+}

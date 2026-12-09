@@ -1,0 +1,8 @@
+{
+  "source": "id.jago/reversal",
+  "kind": "refund",
+  "amount": "1000000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-06T11:45:00+07:00",
+  "extras": {}
+}

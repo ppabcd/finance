@@ -1,0 +1,15 @@
+{
+  "source": "id.bca/pocket-create",
+  "kind": "transfer-out",
+  "amount": "500000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-05T07:00:12+07:00",
+  "channel": "Pocket Transaction",
+  "reference": "0000000000000000000000ABC0000000006",
+  "counterparty": "Pocket Contoh",
+  "instrument": "01",
+  "extras": {
+    "counterpartyAccount": "0007",
+    "status": "Pocket Creation Successful"
+  }
+}

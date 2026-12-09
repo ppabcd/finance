@@ -1,0 +1,17 @@
+{
+  "source": "id.bri/qris-legacy",
+  "kind": "expense",
+  "amount": "27000",
+  "currency": "IDR",
+  "occurredAt": "2026-03-05T12:00:37+07:00",
+  "channel": "Pembelian QRIS",
+  "reference": "000000000003",
+  "counterparty": "TOKO CONTOH",
+  "instrument": "001",
+  "extras": {
+    "fee": "0 IDR",
+    "tip": "0 IDR",
+    "merchantLocation": "KOTA CONTOH",
+    "acquirer": "Bank Contoh"
+  }
+}

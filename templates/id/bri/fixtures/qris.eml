@@ -1,0 +1,30 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bri.co.id>;
+       dmarc=pass (p=NONE) header.from=bri.co.id>
+From: Bank BRI <BankBRI@bri.co.id>
+To: user@example.invalid
+Subject: Pembelian QRIS Berhasil
+Date: Fri, 9 Oct 2026 19:45:15 +0700 (ICT)
+MIME-Version: 1.0
+Content-Type: text/html; charset=Cp1252
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><body><p>Halo BUDI SANTOSO,</p><p>Berikut detail trans=
+aksi kamu di BRImo:</p><div>Total Transaksi</div><div><b>18.000</b></div><d=
+iv>Tujuan</div><div><b>WARUNG CONTOH</b></div><div>QRIS Bayar</div><div>000=
+000000000000002</div><table><tr><td>Nomor Referensi</td><td>000000000004</t=
+d></tr><tr><td>Tanggal Transaksi</td><td>09 Oct 2026, 19:45:12 WIB</td></tr=
+><tr><td>Rekening Sumber Dana</td><td>0000 **** **** 001</td></tr><tr><td>N=
+ama Sumber Dana</td><td>BUDI SANTOSO</td></tr><tr><td>Jenis Transaksi</td><=
+td>QRIS Bayar</td></tr><tr><td>Nama Merchant</td><td>WARUNG CONTOH</td></tr=
+><tr><td>Lokasi Merchant</td><td>Kota Contoh</td></tr><tr><td>Nama Penerbit=
+</td><td>BRI</td></tr><tr><td>Nama Pengakuisisi</td><td>Bank Contoh</td></t=
+r><tr><td>Kode PAN Pelanggan</td><td>0000000000000000002</td></tr><tr><td>M=
+erchant PAN</td><td>000000000000000002</td></tr><tr><td>ID Terminal</td><td=
+>00000002</td></tr><tr><td>Catatan</td><td>-</td></tr><tr><td>Nominal</td><=
+td>Rp18.000</td></tr><tr><td>Biaya Admin</td><td>Rp0</td></tr></table><p>CA=
+TATAN:</p><p>Biaya Transaksi QRIS (Merchant Discount Rate/MDR) ditanggung o=
+leh merchant.</p><p>Surat ini dihasilkan oleh komputer dan tidak memerlukan=
+ tanda tangan.</p><p>=A9 2026 PT.Bank Contoh Indonesia (Persero) Tbk.</p></=
+body></html>

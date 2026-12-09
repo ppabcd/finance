@@ -1,0 +1,317 @@
+{
+  "kind": "transaction",
+  "from": "bankbri@bri.co.id",
+  "domain": "bri.co.id",
+  "subject": "Pembelian QRIS Berhasil",
+  "date": "Thu, 5 Mar 2026 12:00:40 +0700 (ICT)",
+  "nodes": [
+    {
+      "t": "Halo,",
+      "row": 3,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 3,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Berikut ini adalah informasi transaksi yang telah Anda lakukan di Aplikasi BRImo.",
+      "row": 5,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Transaksi Berhasil",
+      "row": 7,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Tanggal",
+      "row": 8,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "05 Mar 2026 | 12:00:37 WIB",
+      "row": 8,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nomor Referensi",
+      "row": 9,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "000000000003",
+      "row": 9,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Sumber Dana",
+      "row": 11,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 11,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "0000 **** **** 001",
+      "row": 11,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Jenis Transaksi",
+      "row": 12,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Pembelian QRIS",
+      "row": 12,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nama Merchant",
+      "row": 13,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "TOKO CONTOH",
+      "row": 13,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Lokasi Merchant",
+      "row": 14,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "KOTA CONTOH",
+      "row": 14,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nama Penerbit",
+      "row": 15,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "BANK BRI",
+      "row": 15,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nama Acquirer",
+      "row": 16,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Bank Contoh",
+      "row": 16,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nomor Invoice",
+      "row": 17,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "0AB0000ABC0AB0000ABC",
+      "row": 17,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Kode PAN Pelanggan",
+      "row": 18,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "0000000000000000001",
+      "row": 18,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Merchant PAN",
+      "row": 19,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "000000000000000001",
+      "row": 19,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "ID Terminal",
+      "row": 20,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "000001",
+      "row": 20,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Catatan",
+      "row": 21,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Nominal",
+      "row": 23,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Rp27.000",
+      "row": 23,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Nominal Tip",
+      "row": 24,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Rp0",
+      "row": 24,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Biaya Admin",
+      "row": 25,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Rp0",
+      "row": 25,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Apabila terdapat pertanyaan silakan menghubungi Call Center BRI di 0000 atau",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "+00-00-0000000",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "jika Anda berada di luar negeri,",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Dengan senang hati kami akan melayani Anda",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Terima Kasih",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Hormat Kami,",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Bank BRI",
+      "row": 26,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "Download Aplikasi BRImo",
+      "row": 27,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Hubungi Kami",
+      "row": 27,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Call Center BRI",
+      "row": 28,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "0000",
+      "row": 28,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Email BRI",
+      "row": 28,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "help@example.invalid",
+      "row": 28,
+      "col": 2,
+      "cols": 3
+    },
+    {
+      "t": "Surat ini dihasilkan oleh komputer dan tidak memerlukan tanda tangan.",
+      "row": 29,
+      "col": 0,
+      "cols": 1
+    },
+    {
+      "t": "© 2026 PT.Bank Contoh Indonesia (Persero) Tbk.",
+      "row": 29,
+      "col": 0,
+      "cols": 1
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

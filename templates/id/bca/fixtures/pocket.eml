@@ -1,0 +1,13 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bca.co.id>;
+       dmarc=pass (p=NONE) header.from=bca.co.id>
+From: BCA <bca@bca.co.id>
+To: user@example.invalid
+Subject: Internet Transaction Journal
+Date: Sat, 5 Dec 2026 07:20:15 +0700 (WIB)
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html><html><head><style>td{font-family:Arial}</style></head><body><table width="600"><tr><td><img src="https://example.invalid/1.png"></td></tr><tr><td><img src="https://example.invalid/2.png"></td></tr><tr><td><img src="https://example.invalid/3.png"></td></tr><tr><td><img src="https://example.invalid/4.png"></td></tr><tr><td><img src="https://example.invalid/5.png"></td></tr><tr><td><img src="https://example.invalid/6.png"></td></tr><tr><td><img src="https://example.invalid/7.png"></td></tr><tr><td><img src="https://example.invalid/8.png"></td></tr><tr><div>Dear BUDI SANTOSO,</div><div>You just made a transaction through myBCA.</div><div>Here are the details of your transaction :</div><table width="100%"><tr><td width="40%">Status</td><td width="5%">:</td><td><span>Transfer Pocket Successful</span></td></tr><tr><td width="40%">Transaction Date</td><td width="5%">:</td><td><span>05 Dec 2026 07:20:12</span></td></tr><tr><td width="40%">Beneficiary Name</td><td width="5%">:</td><td><span>BUDI SANTOSO</span></td></tr><tr><td width="40%">Beneficiary Account</td><td width="5%">:</td><td><span>0000555566</span></td></tr><tr><td width="40%">Source Pocket</td><td width="5%">:</td><td><span>Pocket Contoh</span></td></tr><tr><td width="40%">Source Pocket Account No.</td><td width="5%">:</td><td><span>0000***********01</span></td></tr><tr><td width="40%">Amount</td><td width="5%">:</td><td><span>IDR 200,000.00</span></td></tr><tr><td width="40%">Transaction Type</td><td width="5%">:</td><td><span>Pocket Transaction</span></td></tr><tr><td width="40%">Reference No.</td><td width="5%">:</td><td><span>0000000000000000000000ABC0000000005</span></td></tr></table><div>Please keep this email as proof of your transaction.</div><div>If you did not make this transaction, please contact Halo BCA at 0000000.</div><div>Best Regards,</div><div>PT Bank Central Asia Tbk</div></tr></table><table><tr><td><div>This email is generated automatically. Please do not send a response to this email.</div><div>For inquiries and other banking information,</div><div>please contact BCA</div></td></tr></table></body></html>

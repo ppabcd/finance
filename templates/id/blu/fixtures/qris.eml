@@ -1,0 +1,46 @@
+Content-Type: multipart/mixed; boundary="===============6630500010895439203=="
+MIME-Version: 1.0
+From: blu by BCA Digital <receipts@blubybcadigital.id>
+To: user@example.invalid
+Subject: Transaksimu Pakai blu Berhasil
+Date: Mon, 7 Dec 2026 10:38:44 +0700 (WIB)
+
+--===============6630500010895439203==
+Content-Type: multipart/related; boundary="===============3734009526325828492=="
+MIME-Version: 1.0
+
+--===============3734009526325828492==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html><head><style>.mj-column-per-100{width:100%}</style></h=
+ead><body><table><tr><td><div class=3D"mj-column-per-100"><div>Hai</div><st=
+rong>BUDI SANTOSO</strong><div>,</div><div>Terima kasih sudah menggunakan b=
+lu untuk transaksimu. Ini detail transaksi yang telah kamu lakukan:</div><d=
+iv>Total</div><div><span>Rp</span><span><span>27.000</span></span><span>,00=
+</span></div><table><tr><td><span>BUDI SANTOSO</span><br><span>bluAccount</=
+span><br></td><td><img src=3D"https://example.invalid/arrow.png"></td><td><=
+span>WARUNG CONTOH, Tangerang</span><br><span>Kab. Contoh</span><br></td></=
+tr></table><div class=3D"mj-column-per-50"><div>Nominal Tagihan</div></div>=
+<div><div><span>Rp27.000,00</span></div></div><div class=3D"mj-column-per-5=
+0"><div>Nama Acquirer</div></div><div><div><span>-</span></div></div><div c=
+lass=3D"mj-column-per-50"><div>MPAN</div></div><div><div><span>000000000000=
+0000001</span></div></div><div class=3D"mj-column-per-50"><div>Terminal ID =
+(TID)</div></div><div><div><span>-</span></div></div><div class=3D"mj-colum=
+n-per-50"><div>RRN</div></div><div><div><span>-</span></div></div><div clas=
+s=3D"mj-column-per-50"><div>Source of Fund</div></div><div><div><span>*****=
+0001</span></div></div><div class=3D"mj-column-per-50"><div>CPAN</div></div=
+><div><div><span>-</span></div></div><div class=3D"mj-column-per-50"><div>T=
+gl & Jam Transaksi</div></div><div><div><span>07 Des 2026 10:38:41 WIB</spa=
+n></div></div><div class=3D"mj-column-per-50"><div>Tipe Transaksi</div></di=
+v><div><div><span>QRIS</span></div></div><div class=3D"mj-column-per-50"><d=
+iv>No. Ref blu</div></div><div><mj-raw>ABCD EFGH IJK0</mj-raw></div><div>Ch=
+eers =E2=9C=A8,</div><div>#teamblu</div><div>Perlu bantuan?</div><div>Hubun=
+gi haloblu yang selalu siap buat kamu</div><a href=3D"tel:0000">0000 000</a=
+><a href=3D"mailto:help@example.invalid">help@example.invalid</a><div>blu a=
+dalah aplikasi mobile banking dari BCA Digital.</div><div>blubybcadigital.i=
+d</div></div></td></tr></table></body></html>
+--===============3734009526325828492==--
+
+--===============6630500010895439203==--

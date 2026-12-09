@@ -1,0 +1,29 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@jago.com>;
+       dmarc=pass (p=NONE) header.from=jago.com>
+From: Jago <noreply@jago.com>
+To: user@example.invalid
+Subject: =?UTF-8?Q?You_have_made_a_transaction_via_Mitra_=F0=9F=92=B8?=
+Date: Wed, 2 Dec 2026 10:01:00 +0700
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style>.label{color:#666}</style></head><body><p=
+>Hi BUDI SANTOSO,</p><p>Thank you for trusting Jago! You have made a transa=
+ction via Jago Partner, and here are the details:</p><table><tr><td>Transac=
+tion Summary</td><td></td><td></td></tr><tr><td class=3D"label">Source of f=
+und:</td><td class=3D"value"><div>000011112222</div></td></tr><tr><td class=
+=3D"label">Jago partner:</td><td class=3D"value"><div>Mitra</div></td></tr>=
+<tr><td class=3D"label">Amount:</td><td class=3D"value"><div>Rp50.000</div>=
+</td></tr><tr><td class=3D"label">Transaction Date:</td><td class=3D"value"=
+><div>02 December 2026 10:00 WIB</div></td></tr></table><p>You can view the=
+ transaction history in your Pocket Details inside the Jago app.</p><p>From=
+ saving, transacting, to investing, do it all your way.</p><p>Enjoy managin=
+g your money with Jago, the way you want</p><p>Need help?</p><p>You can con=
+tact Tanya Jago at</p><a href=3D"tel:0000">0000 000</a><span>or</span><a hr=
+ef=3D"mailto:help@example.invalid">help@example.invalid</a><span>.</span><p=
+>PT Bank Jago Tbk is licensed and supervised by Financial Services Authorit=
+y (OJK), and also a member of LPS deposit insurance program.</p></body></ht=
+ml>

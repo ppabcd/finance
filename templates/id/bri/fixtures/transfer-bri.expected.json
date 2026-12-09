@@ -1,0 +1,17 @@
+{
+  "source": "id.bri/transfer-bri",
+  "kind": "transfer-out",
+  "amount": "150000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-02T08:05:56+07:00",
+  "channel": "Transfer Sesama BRI",
+  "reference": "000000000002",
+  "counterparty": "ANDI CONTOH",
+  "instrument": "001",
+  "extras": {
+    "fee": "0 IDR",
+    "total": "150000 IDR",
+    "counterpartyBank": "BANK BRI",
+    "counterpartyAccount": "1222"
+  }
+}

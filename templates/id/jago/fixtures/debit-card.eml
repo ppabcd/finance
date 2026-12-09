@@ -1,0 +1,22 @@
+Delivered-To: user@example.invalid
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@jago.com>;
+       dmarc=pass (p=NONE) header.from=jago.com>
+From: Jago <noreply@jago.com>
+To: user@example.invalid
+Subject: You have made a transaction using your debit card
+Date: Fri, 4 Dec 2026 20:11:09 +0700
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><style>.label{color:#666}</style></head><body><p=
+>Hi BUDI SANTOSO,</p><p>You have recently made a transaction of <b>Rp64.900=
+</b> using your Jago debit card.</p><p>You can view the transaction history=
+ in your Pocket Details inside the Jago app.</p><p>From saving, transacting=
+, to investing, do it all your way.</p><p>Enjoy managing your money with Ja=
+go, the way you want</p><p>Need help?</p><p>You can contact Tanya Jago at</=
+p><a href=3D"tel:0000">0000 000</a><span>or</span><a href=3D"mailto:help@ex=
+ample.invalid">help@example.invalid</a><span>.</span><p>PT Bank Jago Tbk is=
+ licensed and supervised by Financial Services Authority (OJK), and also a =
+member of LPS deposit insurance program.</p></body></html>

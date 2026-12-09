@@ -1,0 +1,101 @@
+{
+  "kind": "transaction",
+  "from": "noreply@jago.com",
+  "domain": "jago.com",
+  "subject": "You have made a transaction via Mitra 💸",
+  "date": "Wed, 2 Dec 2026 10:01:00 +0700",
+  "nodes": [
+    {
+      "t": "Hi BUDI SANTOSO,"
+    },
+    {
+      "t": "Thank you for trusting Jago! You have made a transaction via Jago Partner, and here are the details:"
+    },
+    {
+      "t": "Transaction Summary",
+      "row": 1,
+      "col": 0,
+      "cols": 3
+    },
+    {
+      "t": "Source of fund:",
+      "row": 2,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "000011112222",
+      "row": 2,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Jago partner:",
+      "row": 3,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Mitra",
+      "row": 3,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Amount:",
+      "row": 4,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Rp50.000",
+      "row": 4,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Transaction Date:",
+      "row": 5,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "02 December 2026 10:00 WIB",
+      "row": 5,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "You can view the transaction history in your Pocket Details inside the Jago app."
+    },
+    {
+      "t": "From saving, transacting, to investing, do it all your way."
+    },
+    {
+      "t": "Enjoy managing your money with Jago, the way you want"
+    },
+    {
+      "t": "Need help?"
+    },
+    {
+      "t": "You can contact Tanya Jago at"
+    },
+    {
+      "t": "0000 000"
+    },
+    {
+      "t": "or"
+    },
+    {
+      "t": "help@example.invalid"
+    },
+    {
+      "t": "."
+    },
+    {
+      "t": "PT Bank Jago Tbk is licensed and supervised by Financial Services Authority (OJK), and also a member of LPS deposit insurance program."
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

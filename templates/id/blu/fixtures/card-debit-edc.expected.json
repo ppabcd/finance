@@ -1,0 +1,14 @@
+{
+  "source": "id.blu/card",
+  "kind": "expense",
+  "amount": "185500",
+  "currency": "IDR",
+  "occurredAt": "2026-12-02T18:21:03+07:00",
+  "channel": "Debit EDC",
+  "reference": "000000000001",
+  "counterparty": "TOKO CONTOH JAYA",
+  "instrument": "0001",
+  "extras": {
+    "region": "Domestik"
+  }
+}

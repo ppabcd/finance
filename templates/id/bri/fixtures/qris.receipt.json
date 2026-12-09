@@ -1,0 +1,227 @@
+{
+  "kind": "transaction",
+  "from": "bankbri@bri.co.id",
+  "domain": "bri.co.id",
+  "subject": "Pembelian QRIS Berhasil",
+  "date": "Fri, 9 Oct 2026 19:45:15 +0700 (ICT)",
+  "nodes": [
+    {
+      "t": "Halo BUDI SANTOSO,"
+    },
+    {
+      "t": "Berikut detail transaksi kamu di BRImo:"
+    },
+    {
+      "t": "Total Transaksi"
+    },
+    {
+      "t": "18.000"
+    },
+    {
+      "t": "Tujuan"
+    },
+    {
+      "t": "WARUNG CONTOH"
+    },
+    {
+      "t": "QRIS Bayar"
+    },
+    {
+      "t": "000000000000000002"
+    },
+    {
+      "t": "Nomor Referensi",
+      "row": 1,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "000000000004",
+      "row": 1,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Tanggal Transaksi",
+      "row": 2,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "09 Oct 2026, 19:45:12 WIB",
+      "row": 2,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Rekening Sumber Dana",
+      "row": 3,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "0000 **** **** 001",
+      "row": 3,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Nama Sumber Dana",
+      "row": 4,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "BUDI SANTOSO",
+      "row": 4,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Jenis Transaksi",
+      "row": 5,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "QRIS Bayar",
+      "row": 5,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Nama Merchant",
+      "row": 6,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "WARUNG CONTOH",
+      "row": 6,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Lokasi Merchant",
+      "row": 7,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Kota Contoh",
+      "row": 7,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Nama Penerbit",
+      "row": 8,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "BRI",
+      "row": 8,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Nama Pengakuisisi",
+      "row": 9,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Bank Contoh",
+      "row": 9,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Kode PAN Pelanggan",
+      "row": 10,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "0000000000000000002",
+      "row": 10,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Merchant PAN",
+      "row": 11,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "000000000000000002",
+      "row": 11,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "ID Terminal",
+      "row": 12,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "00000002",
+      "row": 12,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Catatan",
+      "row": 13,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "-",
+      "row": 13,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Nominal",
+      "row": 14,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Rp18.000",
+      "row": 14,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "Biaya Admin",
+      "row": 15,
+      "col": 0,
+      "cols": 2
+    },
+    {
+      "t": "Rp0",
+      "row": 15,
+      "col": 1,
+      "cols": 2
+    },
+    {
+      "t": "CATATAN:"
+    },
+    {
+      "t": "Biaya Transaksi QRIS (Merchant Discount Rate/MDR) ditanggung oleh merchant."
+    },
+    {
+      "t": "Surat ini dihasilkan oleh komputer dan tidak memerlukan tanda tangan."
+    },
+    {
+      "t": "© 2026 PT.Bank Contoh Indonesia (Persero) Tbk."
+    }
+  ],
+  "truncated": false,
+  "receivedAt": 1765000000000
+}

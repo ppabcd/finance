@@ -1,0 +1,11 @@
+{
+  "source": "id.jago/ewallet-topup",
+  "kind": "transfer-out",
+  "amount": "100000",
+  "currency": "IDR",
+  "occurredAt": "2026-12-03T18:29:00+07:00",
+  "instrument": "2222",
+  "extras": {
+    "counterpartyAccount": "0001"
+  }
+}
