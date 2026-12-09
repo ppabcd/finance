@@ -1,0 +1,38 @@
+# Every push and pull request must pass the same checks as ./build.sh:
+# the strict code check, the Worker tests and the Swift tests.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only: pull requests from forks get no secrets and cannot write to the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      # Actions pinned to commit SHAs so a moved tag can't change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Strict code check
+        run: python3 tools/strict_check_swift.py
+      - name: Worker tests
+        working-directory: worker
+        run: node --test "test/*.test.js"
+      - name: Swift tests
+        run: swift test
+      - name: Release build
+        run: swift build -c release

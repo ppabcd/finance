@@ -1,0 +1,12 @@
+# Easiest: run ./build.sh signing, which detects your certificates and writes signing.local.
+# Or copy this to signing.local (git-ignored) and fill it in yourself.
+# List yours with: security find-identity -v -p codesigning
+
+# Developer ID team: builds that run on other Macs, and notarization (./build.sh dmg).
+SIGNING_TEAM_ID=""
+
+# Local development certificate, e.g. "Apple Development: Your Name".
+DEVELOPMENT_IDENTITY=""
+
+# Keychain profile made with: xcrun notarytool store-credentials <profile> --apple-id … --team-id …
+NOTARY_PROFILE="finance"
