@@ -1,0 +1,55 @@
+name: New bank template request
+description: Ask for Finance to read receipts from another bank or e-wallet.
+title: "Template: <bank name>"
+labels: ["template"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste real emails, receipts, screenshots or account data here.** This issue is public.
+        No names, amounts, account or card numbers, references, addresses or dates, not even partly.
+        Describe the layout in words, or attach a **masked** `.eml` made as described in
+        [templates/README.md](../blob/main/templates/README.md) (every value replaced with an obviously fake one).
+  - type: input
+    id: bank
+    attributes:
+      label: Bank or e-wallet
+      placeholder: e.g. Bank Contoh (app name if receipts come from an app)
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: e.g. ID
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Receipt sender address
+      description: The bank's sending address, e.g. receipts@bank.example. Not your own address.
+    validations:
+      required: true
+  - type: textarea
+    id: kinds
+    attributes:
+      label: Receipt kinds
+      description: Which kinds of receipts the bank sends (payment, QRIS, transfer out, incoming transfer, refund, …).
+    validations:
+      required: true
+  - type: textarea
+    id: layout
+    attributes:
+      label: Layout, in shapes only
+      description: |
+        How each receipt is laid out: a label/value table or sentences, the labels used, the date format
+        (e.g. "dd MMM yyyy HH:mm:ss WIB"), how amounts and account numbers are written as shapes
+        (e.g. "Rp9.999.999,99", "9999xxxx99"). Use 9 for digits and A/a for letters, never real values.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no real email, receipt, screenshot or account data.
+          required: true
