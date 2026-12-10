@@ -8,6 +8,8 @@ final class Assistant: ObservableObject {
 
     @Published private(set) var contents: AssistantContents?
     @Published private(set) var isWorking = false
+    /// When the job under way began, for the panel's elapsed time.
+    @Published private(set) var startedWorking: Date?
     @Published private(set) var failure: String?
     let toolBox = ToolBox()
     let hub = MCPHub()
@@ -49,6 +51,14 @@ final class Assistant: ObservableObject {
         hub.disconnectAll()
         contents = nil
         isWorking = false
+    }
+
+    /// Stops the answer or job under way; nothing it hadn't finished is kept.
+    func stop() {
+        work?.cancel()
+        toolBox.cancelPending()
+        isWorking = false
+        startedWorking = nil
     }
 
     func update(_ edit: (inout AssistantSettings) -> Void) {
@@ -94,6 +104,7 @@ final class Assistant: ObservableObject {
     func startJob(_ job: @escaping (Assistant) async throws -> Void) {
         guard !isWorking else { return }
         isWorking = true
+        startedWorking = Date()
         work = Task { [weak self] in
             guard let self else { return }
             do {
@@ -103,7 +114,9 @@ final class Assistant: ObservableObject {
             } catch {
                 append(ChatEntry(role: .activity, text: error.localizedDescription))
             }
+            guard !Task.isCancelled else { return }
             isWorking = false
+            startedWorking = nil
         }
     }
 
