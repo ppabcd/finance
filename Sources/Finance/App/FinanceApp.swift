@@ -54,6 +54,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         objects?.navigation.openSettings()
     }
 
+    @objc func importReceipts(_ sender: Any?) {
+        guard let objects else { return }
+        Task { await ReceiptImport.chooseAndRecord(ledger: objects.ledger, lock: objects.appLock) }
+    }
+
     private static func makeObjects() -> AppObjects {
         let feed = RelayFeed(vault: RelayConfigVault())
         let ledger = startFeed(feed)

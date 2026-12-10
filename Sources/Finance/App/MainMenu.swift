@@ -1,12 +1,13 @@
 import AppKit
 
-/// The menu bar menus of a regular Mac app: Finance (Settings, Hide, Quit), Edit (so ⌘C, ⌘V and
+/// The menu bar menus of a regular Mac app: Finance (Settings, Hide, Quit), File (Import Receipts), Edit (so ⌘C, ⌘V and
 /// friends reach text fields) and Window.
 enum MainMenu {
     @MainActor
     static func install(target: AppDelegate) {
         let mainMenu = NSMenu()
         mainMenu.addItem(submenuItem(appMenu(target: target)))
+        mainMenu.addItem(submenuItem(fileMenu(target: target)))
         mainMenu.addItem(submenuItem(editMenu()))
         let windowMenu = windowMenu()
         mainMenu.addItem(submenuItem(windowMenu))
@@ -23,6 +24,13 @@ enum MainMenu {
         menu.addItem(.separator())
         menu.addItem(withTitle: "Hide Finance", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         menu.addItem(withTitle: "Quit Finance", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        return menu
+    }
+
+    @MainActor
+    private static func fileMenu(target: AppDelegate) -> NSMenu {
+        let menu = NSMenu(title: "File")
+        menu.addItem(withTitle: "Import Receipts…", action: #selector(AppDelegate.importReceipts(_:)), keyEquivalent: "").target = target
         return menu
     }
 

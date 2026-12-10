@@ -25,6 +25,21 @@ final class TransactionLedgerTests: XCTestCase {
         XCTAssertNil(onDisk.range(of: Data(receipt.subject.utf8)), "the file must not hold readable text")
     }
 
+    func testImportedReceiptsAreRecordedOnce() throws {
+        let vault = EncryptedFileTransactionVault(file: temporaryFile(), keys: MemoryKeyStore())
+        let ledger = makeLedger(vault: vault)
+        try ledger.record(try fixtureReceipt("qris"), deliveryID: "from-the-relay")
+        let receipts = try ["qris", "refund"].map { name -> String in
+            let receipt = try String(decoding: JSONEncoder().encode(fixtureReceipt(name)), as: UTF8.self)
+            return #"{"id":"\#(name)","receipt":\#(receipt)}"#
+        }
+        let file = try ReceiptImportFile.read(Data(#"{"kind":"finance-receipts","version":1,"receipts":[\#(receipts.joined(separator: ","))]}"#.utf8))
+
+        XCTAssertEqual(try ReceiptImport.record(file, in: ledger), ReceiptImportOutcome(added: 1, alreadyStored: 1))
+        XCTAssertEqual(try ReceiptImport.record(file, in: ledger), ReceiptImportOutcome(added: 0, alreadyStored: 2))
+        XCTAssertThrowsError(try ReceiptImportFile.read(Data(#"{"kind":"other","receipts":[]}"#.utf8)))
+    }
+
     func testAFileWhoseKeyIsGoneIsNotOverwritten() throws {
         let file = temporaryFile()
         try EncryptedFileTransactionVault(file: file, keys: MemoryKeyStore()).saveContents(LedgerContents())
