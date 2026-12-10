@@ -6,6 +6,7 @@ struct TransactionListView: View {
     @EnvironmentObject private var ledger: TransactionLedger
     @EnvironmentObject private var navigation: AppNavigation
     @State private var failure: String?
+    @State private var shownEntry: LedgerEntry?
     @EnvironmentObject private var assistant: Assistant
 
     var body: some View {
@@ -53,9 +54,16 @@ struct TransactionListView: View {
         } else {
             List(monthEntries) { entry in
                 TransactionRow(entry: entry)
-                    .contextMenu { TransactionMenu(entry: entry, onFailure: { failure = $0 }) }
+                    .contentShape(Rectangle())
+                    .onTapGesture { shownEntry = entry }
+                    .contextMenu {
+                        Button("Show Details") { shownEntry = entry }
+                        Divider()
+                        TransactionMenu(entry: entry, onFailure: { failure = $0 })
+                    }
             }
             .listStyle(.inset)
+            .sheet(item: $shownEntry) { TransactionDetailView(entry: $0) }
         }
     }
 

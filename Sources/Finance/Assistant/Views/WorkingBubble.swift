@@ -26,6 +26,7 @@ struct WorkingBubble: View {
 
     private var status: String {
         if toolBox.pendingApproval != nil { return "Waiting for you to allow a tool…" }
+        if let progress = assistant.progress { return progress + "…" }
         if let tool = toolBox.usedTools.last { return "Using \(tool)…" }
         return "Thinking…"
     }

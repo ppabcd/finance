@@ -4,7 +4,7 @@ import Foundation
 /// Assistant turns are sent back exactly as they came, thinking blocks included.
 struct AnthropicClient: LanguageModelClient {
     static let apiVersion = "2026-10-21"
-    static let maxSteps = 12
+    static let maxSteps = 30
     /// Models that take server-side refusal fallbacks; others would reject the parameter.
     private static let fallbackModels: Set<String> = [
         "claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5",
