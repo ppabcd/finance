@@ -54,14 +54,27 @@ final class TransactionLedger: ObservableObject {
     /// same bank reference and amount arriving again), so the caller can still acknowledge it.
     @discardableResult
     func record(_ receipt: SealedReceipt, deliveryID: String) throws -> Bool {
+        let added = try recordAll([(receipt, deliveryID)])
+        if added > 0 { onRecorded() }
+        return added == 1
+    }
+
+    /// Records many receipts with one read and one write of the ledger, e.g. an import. Returns how
+    /// many were new. Doesn't call onRecorded: an import shouldn't start the assistant on all of them.
+    func recordAll(_ receipts: [(receipt: SealedReceipt, deliveryID: String)]) throws -> Int {
         var contents = try vault.loadContents()
-        let transaction = makeReader().transaction(from: VerifiedEmail(receipt: receipt))
-        let entry = LedgerEntry(id: deliveryID, receipt: receipt, transaction: transaction).applying(contents.ownAccounts)
-        guard !contents.entries.contains(where: { $0.id == deliveryID || $0.duplicates(entry) }) else { return false }
-        contents.entries.append(entry)
+        let reader = makeReader()
+        var added = 0
+        for (receipt, deliveryID) in receipts {
+            let transaction = reader.transaction(from: VerifiedEmail(receipt: receipt))
+            let entry = LedgerEntry(id: deliveryID, receipt: receipt, transaction: transaction).applying(contents.ownAccounts)
+            guard !contents.entries.contains(where: { $0.id == deliveryID || $0.duplicates(entry) }) else { continue }
+            contents.entries.append(entry)
+            added += 1
+        }
+        guard added > 0 else { return 0 }
         try save(contents)
-        onRecorded()
-        return true
+        return added
     }
 
     /// Reads every stored receipt again, e.g. after a template was added or fixed. The owner's

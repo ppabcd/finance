@@ -28,15 +28,8 @@ struct ReceiptImportOutcome: Equatable {
 @MainActor
 enum ReceiptImport {
     static func record(_ file: ReceiptImportFile, in ledger: TransactionLedger) throws -> ReceiptImportOutcome {
-        var outcome = ReceiptImportOutcome()
-        for item in file.receipts {
-            if try ledger.record(item.receipt, deliveryID: "import-\(item.id)") {
-                outcome.added += 1
-            } else {
-                outcome.alreadyStored += 1
-            }
-        }
-        return outcome
+        let added = try ledger.recordAll(file.receipts.map { ($0.receipt, "import-\($0.id)") })
+        return ReceiptImportOutcome(added: added, alreadyStored: file.receipts.count - added)
     }
 
     /// Asks for the file, unlocks when needed, records it and says how it went.
