@@ -27,7 +27,6 @@ struct AssistantPanel: View {
         HStack {
             Label("Assistant", systemImage: "sparkles").font(.headline)
             Spacer()
-            if assistant.isWorking { ProgressView().controlSize(.small) }
             Menu {
                 Button("Clear Conversation", action: assistant.clearConversation)
                 Button("Assistant Settings…", action: navigation.openSettings)
@@ -47,11 +46,15 @@ struct AssistantPanel: View {
                 LazyVStack(alignment: .leading, spacing: 8) {
                     MonthReportCard(month: navigation.month)
                     ForEach(assistant.contents?.conversation ?? []) { ChatBubble(entry: $0).id($0.id) }
+                    if assistant.isWorking { WorkingBubble().id("working") }
                 }
                 .padding(12)
             }
             .onChange(of: assistant.contents?.conversation.last?.id) { _, last in
                 if let last { withAnimation { reader.scrollTo(last, anchor: .bottom) } }
+            }
+            .onChange(of: assistant.isWorking) { _, working in
+                if working { withAnimation { reader.scrollTo("working", anchor: .bottom) } }
             }
         }
     }
