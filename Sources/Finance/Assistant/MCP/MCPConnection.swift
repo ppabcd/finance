@@ -30,10 +30,10 @@ final class MCPConnection {
         self.transport = transport
     }
 
-    static func open(_ config: MCPServerConfig) async throws -> MCPConnection {
+    static func open(_ config: MCPServerConfig, tokens: MCPTokenStore) async throws -> MCPConnection {
         let transport: MCPTransport = config.transport == .stdio
             ? try MCPStdioTransport(config: config)
-            : try MCPHTTPTransport(config: config)
+            : try MCPHTTPTransport(config: config, token: MCPAccessToken(server: config.id, store: tokens))
         let connection = MCPConnection(transport: transport)
         do {
             try await connection.initialize()

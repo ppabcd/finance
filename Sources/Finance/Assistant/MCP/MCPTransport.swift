@@ -14,6 +14,9 @@ enum MCPError: LocalizedError, Equatable {
     case closed
     case timedOut
     case http(Int)
+    /// 401: the server wants a sign-in (OAuth), or refused the token it got. `challenge` is its
+    /// WWW-Authenticate header, which says where to sign in.
+    case unauthorized(sentToken: Bool, challenge: String)
     case server(String)
     case badResponse
 
@@ -23,6 +26,7 @@ enum MCPError: LocalizedError, Equatable {
         case .closed: "The MCP server stopped."
         case .timedOut: "The MCP server didn't answer in time."
         case .http(let status): "The MCP server answered HTTP \(status)."
+        case .unauthorized(let sentToken, _): Self.unauthorizedMessage(sentToken: sentToken)
         case .server(let message): "The MCP server reported: \(message)"
         case .badResponse: "The MCP server's answer couldn't be read."
         }
@@ -59,6 +63,27 @@ final class MCPPendingRequests {
             return Array(waiting.values)
         }
         all.forEach { $0.resume(throwing: error) }
+    }
+}
+
+extension MCPError {
+    /// A 401 the owner can fix by signing in, rather than one for a token they typed.
+    var wantsSignIn: Bool {
+        guard case .unauthorized(let sentToken, _) = self else { return false }
+        return !sentToken
+    }
+
+    var challenge: String? {
+        guard case .unauthorized(_, let challenge) = self else { return nil }
+        return challenge
+    }
+
+    private static func unauthorizedMessage(sentToken: Bool) -> String {
+        if sentToken {
+            return "The MCP server refused the token in Headers (401). Check it's current and written as "
+                + "\"Authorization: Bearer <token>\", or remove it and use Sign In."
+        }
+        return "This MCP server needs you to sign in (401). Use Sign In to log in through your browser."
     }
 }
 

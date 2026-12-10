@@ -44,10 +44,40 @@ final class MCPHub: ObservableObject {
     enum ServerState: Equatable {
         case connected([MCPTool])
         case failed(String)
+        /// The server wants a browser sign-in; `challenge` says where.
+        case needsSignIn(challenge: String)
     }
 
     @Published private(set) var states: [UUID: ServerState] = [:]
+    @Published private(set) var signingIn: UUID?
     private var connected: [UUID: MCPToolSource] = [:]
+    let tokens: MCPTokenStore
+
+    init(tokens: MCPTokenStore = KeychainMCPTokenStore()) {
+        self.tokens = tokens
+    }
+
+    /// Opens the browser to sign in, then connects. Only from the settings, where the owner asked for it.
+    func signIn(_ config: MCPServerConfig) async {
+        let challenge: String? = if case .needsSignIn(let challenge) = states[config.id] { challenge } else { nil }
+        signingIn = config.id
+        defer { signingIn = nil }
+        do {
+            try await MCPSignIn(store: tokens).signIn(to: config, challenge: challenge)
+            await inspect(config)
+        } catch {
+            states[config.id] = .failed(error.localizedDescription)
+        }
+    }
+
+    func signOut(_ config: MCPServerConfig) {
+        try? tokens.remove(for: config.id)
+        disconnect(config.id)
+    }
+
+    func isSignedIn(_ config: MCPServerConfig) -> Bool {
+        ((try? tokens.grant(for: config.id)) ?? nil) != nil
+    }
 
     /// Sources for every enabled server, connecting the ones not running yet.
     func sources(for configs: [MCPServerConfig]) async -> [ToolSource] {
@@ -62,6 +92,12 @@ final class MCPHub: ObservableObject {
     func inspect(_ config: MCPServerConfig) async {
         disconnect(config.id)
         _ = await source(for: config)
+    }
+
+    /// Forgets a server for good: its connection and its sign-in.
+    func remove(_ id: UUID) {
+        try? tokens.remove(for: id)
+        disconnect(id)
     }
 
     func disconnect(_ id: UUID) {
@@ -79,12 +115,15 @@ final class MCPHub: ObservableObject {
         if let existing = connected[config.id], existing.config == config { return existing }
         disconnect(config.id)
         do {
-            let connection = try await MCPConnection.open(config)
+            let connection = try await MCPConnection.open(config, tokens: tokens)
             let tools = try await connection.listTools()
             let source = MCPToolSource(config: config, tools: tools, connection: connection)
             connected[config.id] = source
             states[config.id] = .connected(tools)
             return source
+        } catch let error as MCPError where error.wantsSignIn {
+            states[config.id] = .needsSignIn(challenge: error.challenge ?? "")
+            return nil
         } catch {
             states[config.id] = .failed(error.localizedDescription)
             return nil

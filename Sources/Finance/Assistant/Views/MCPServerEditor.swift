@@ -32,6 +32,7 @@ struct MCPServerEditor: View {
                     LabeledContent("Arguments") { lines($arguments, hint: "One per line") }
                 } else {
                     TextField("URL", text: $server.url, prompt: Text("https://…/mcp"))
+                    TextField("OAuth client ID", text: clientIDBinding, prompt: Text("Only if the server asks for one"))
                 }
                 LabeledContent(server.transport == .stdio ? "Environment" : "Headers") {
                     lines($pairs, hint: server.transport == .stdio ? "NAME=value, one per line" : "Name: value, one per line")
@@ -47,6 +48,10 @@ struct MCPServerEditor: View {
         }
         .padding(16)
         .frame(width: 480)
+    }
+
+    private var clientIDBinding: Binding<String> {
+        Binding(get: { server.oauthClientID ?? "" }, set: { server.oauthClientID = $0.isEmpty ? nil : $0 })
     }
 
     private var isNew: Bool {

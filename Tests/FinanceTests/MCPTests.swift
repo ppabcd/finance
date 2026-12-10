@@ -48,6 +48,15 @@ final class MCPTests: XCTestCase {
         }
     }
 
+    func testA401SaysWhetherTheTokenWasRefusedOrASignInIsWanted() {
+        let typedToken = MCPError.unauthorized(sentToken: true, challenge: "Bearer")
+        XCTAssertTrue(typedToken.localizedDescription.contains("refused the token"))
+        XCTAssertFalse(typedToken.wantsSignIn)
+        let signIn = MCPError.unauthorized(sentToken: false, challenge: #"Bearer resource_metadata="https://x.example/.well-known/oauth-protected-resource""#)
+        XCTAssertTrue(signIn.wantsSignIn)
+        XCTAssertEqual(signIn.challenge.flatMap(OAuthDiscovery.resourceMetadataURL(in:))?.host(), "x.example")
+    }
+
     func testPlainHTTPToARemoteServerIsRefused() {
         XCTAssertThrowsError(try MCPHTTPTransport(config: MCPServerConfig(transport: .http, url: "http://example.com/mcp")))
     }

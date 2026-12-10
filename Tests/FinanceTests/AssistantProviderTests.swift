@@ -82,7 +82,7 @@ final class AssistantProviderTests: XCTestCase {
         let source = SampleTools()
         let box = toolBox(source)
         async let denied = box.call(name: "erase", arguments: [:])
-        await Task.yield()
+        await waitForApproval(in: box)
         XCTAssertEqual(box.pendingApproval?.tool.name, "erase")
         box.answer(.denied)
         let deniedResult = await denied
@@ -90,7 +90,7 @@ final class AssistantProviderTests: XCTestCase {
         XCTAssertTrue(source.calls.isEmpty)
 
         async let allowed = box.call(name: "erase", arguments: [:])
-        await Task.yield()
+        await waitForApproval(in: box)
         box.answer(.always)
         _ = await allowed
         let again = await box.call(name: "erase", arguments: [:])
@@ -101,6 +101,13 @@ final class AssistantProviderTests: XCTestCase {
     func testOnDeviceModelGetsRecentTurnsAsText() {
         let prompt = AppleIntelligenceClient.prompt(for: request)
         XCTAssertEqual(prompt, "Conversation so far:\nOwner: Hi\n\nOwner: Echo hello")
+    }
+
+    /// The call runs concurrently: answer only once its question is showing.
+    private func waitForApproval(in box: ToolBox) async {
+        for _ in 0..<1000 where box.pendingApproval == nil {
+            try? await Task.sleep(nanoseconds: 1_000_000)
+        }
     }
 
     private func toolBox(_ source: SampleTools) -> ToolBox {

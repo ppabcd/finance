@@ -120,6 +120,8 @@ struct MCPServerConfig: Codable, Equatable, Identifiable {
     /// For HTTP: the endpoint and its headers (often holding a token).
     var url = ""
     var headers: [String: String] = [:]
+    /// For HTTP servers that sign in with OAuth but don't let apps register themselves.
+    var oauthClientID: String?
     /// Tools the owner turned off: the model never sees them.
     var disabledTools: Set<String> = []
 }

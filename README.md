@@ -96,6 +96,9 @@ templates fix older receipts too (the ↻ button reads every stored receipt agai
 - **MCP servers** you add give the assistant more tools; the model chooses which to call. Tools a
   server marks read-only run at once; every other call shows its arguments and waits for **Allow
   Once / Always Allow / Deny**. A stdio server is a program run with your rights: add only ones you trust.
+  HTTP servers that need a login use **Sign In**: OAuth 2.1 in your browser with PKCE and a one-time
+  state, the redirect caught on 127.0.0.1 only, the token bound to that server (RFC 8707). Tokens are
+  kept in the Keychain, refreshed when they expire, and removed with **Sign Out**.
 
 Found a vulnerability? See [SECURITY.md](SECURITY.md).
 

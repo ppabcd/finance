@@ -54,7 +54,10 @@ struct MCPServerRow: View {
                 Toggle(server.name.isEmpty ? "Unnamed server" : server.name, isOn: enabledBinding)
                 Text(server.transport == .stdio ? "stdio" : "HTTP").font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                if isInspecting { ProgressView().controlSize(.small) }
+                if isInspecting || hub.signingIn == server.id { ProgressView().controlSize(.small) }
+                if server.transport == .http && hub.isSignedIn(server) {
+                    Button("Sign Out") { hub.signOut(server) }
+                }
                 Button("Connect", action: inspect).disabled(isInspecting)
                 Button("Edit…", action: onEdit)
                 Button(role: .destructive, action: remove) { Image(systemName: "trash") }.buttonStyle(.borderless)
@@ -68,8 +71,19 @@ struct MCPServerRow: View {
     private var state: some View {
         switch hub.states[server.id] {
         case .failed(let message): Text(message).font(.caption).foregroundStyle(.red)
+        case .needsSignIn: signInPrompt
         case .connected(let tools): ForEach(tools) { MCPToolRow(server: server, tool: $0) }
         case nil: Text("Not connected yet.").font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private var signInPrompt: some View {
+        HStack {
+            Text("This server needs you to sign in. Your browser opens; Finance keeps the token in the Keychain.")
+                .font(.caption).foregroundStyle(.secondary)
+            Button("Sign In…") { Task { await hub.signIn(server) } }
+                .controlSize(.small)
+                .disabled(hub.signingIn != nil)
         }
     }
 
@@ -86,7 +100,7 @@ struct MCPServerRow: View {
     }
 
     private func remove() {
-        hub.disconnect(server.id)
+        hub.remove(server.id)
         assistant.update { $0.mcpServers.removeAll { $0.id == server.id } }
     }
 
