@@ -22,6 +22,7 @@ enum AssistantError: LocalizedError, Equatable {
     case tooManySteps
     case malformedReply
     case insecureEndpoint
+    case contextTooLong
 
     var errorDescription: String? {
         switch self {
@@ -32,6 +33,9 @@ enum AssistantError: LocalizedError, Equatable {
         case .tooManySteps: "The model kept calling tools without answering, so Finance stopped it."
         case .malformedReply: "The provider's reply couldn't be read."
         case .insecureEndpoint: "Finance only sends to HTTPS endpoints, or to http on this Mac (localhost)."
+        case .contextTooLong: "That didn't fit in the model's memory (its context window). Ask about a narrower "
+            + "period, clear the conversation, turn off MCP tools you don't need, or put a model with a "
+            + "larger context first."
         }
     }
 }
@@ -55,10 +59,16 @@ struct URLSessionJSONTransport: JSONTransport {
         let (responseBody, response) = try await session.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let reply = (try? JSONValue.parse(responseBody)) ?? .null
-        guard (200..<300).contains(status) else {
-            throw AssistantError.provider(status: status, message: Self.errorMessage(in: reply) ?? "no details")
-        }
+        guard (200..<300).contains(status) else { throw Self.failure(status: status, reply: reply) }
         return reply
+    }
+
+    /// A request too long for the model is told apart, so the next, larger model can try.
+    static func failure(status: Int, reply: JSONValue) -> AssistantError {
+        let message = errorMessage(in: reply) ?? "no details"
+        let lowered = message.lowercased()
+        let tooLong = ["context", "too long", "too many tokens", "maximum length"].contains { lowered.contains($0) }
+        return (status == 400 || status == 413) && tooLong ? .contextTooLong : .provider(status: status, message: message)
     }
 
     /// Anthropic and OpenAI-style errors both put the message at error.message.

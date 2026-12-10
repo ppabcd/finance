@@ -7,6 +7,7 @@ import FoundationModels
 /// Its context is small, so only the last few turns go with each message.
 struct AppleIntelligenceClient: LanguageModelClient {
     static let historyTurns = 4
+    static let toolResultLimit = 2500
 
     static var availability: String? {
         #if canImport(FoundationModels)
@@ -21,10 +22,16 @@ struct AppleIntelligenceClient: LanguageModelClient {
         #if canImport(FoundationModels)
         guard #available(macOS 26, *) else { throw AssistantError.unavailable(Self.availability ?? "") }
         if let problem = Self.availability { throw AssistantError.unavailable(problem) }
-        let bridged = await tools.definitions.map { AppleTool(definition: $0, tools: tools) }
-        return try await AppleSession.respond(
-            instructions: request.instructions, prompt: Self.prompt(for: request), tools: bridged
-        )
+        let all = await tools.definitions
+        do {
+            let bridged = all.map { AppleTool(definition: $0, tools: tools) }
+            return try await AppleSession.respond(instructions: request.instructions, prompt: Self.prompt(for: request), tools: bridged)
+        } catch AssistantError.contextTooLong where all.contains(where: { $0.origin != LedgerTools.origin }) {
+            // The small on-device context is often filled by MCP tool definitions: try once with
+            // Finance's own tools and no earlier turns.
+            let own = all.filter { $0.origin == LedgerTools.origin }.map { AppleTool(definition: $0, tools: tools) }
+            return try await AppleSession.respond(instructions: request.instructions, prompt: request.message, tools: own)
+        }
         #else
         throw AssistantError.unavailable(Self.availability ?? "")
         #endif
@@ -68,7 +75,11 @@ private enum AppleModelAvailability {
 private enum AppleSession {
     static func respond(instructions: String, prompt: String, tools: [AppleTool]) async throws -> String {
         let session = LanguageModelSession(tools: tools, instructions: instructions)
-        return try await session.respond(to: prompt).content
+        do {
+            return try await session.respond(to: prompt).content
+        } catch LanguageModelSession.GenerationError.exceededContextWindowSize {
+            throw AssistantError.contextTooLong
+        }
     }
 }
 
@@ -88,10 +99,14 @@ private struct AppleTool: Tool {
         self.tools = tools
     }
 
+    /// Results are cut to fit the small on-device context; the model is told to ask for less.
     func call(arguments: GeneratedContent) async throws -> String {
         let parsed = (try? JSONValue.parse(arguments.jsonString)) ?? [:]
         let outcome = await tools.call(name: name, arguments: parsed)
-        return outcome.isError ? "Error: \(outcome.text)" : outcome.text
+        let text = outcome.isError ? "Error: \(outcome.text)" : outcome.text
+        guard text.count > AppleIntelligenceClient.toolResultLimit else { return text }
+        return String(text.prefix(AppleIntelligenceClient.toolResultLimit))
+            + "\n[cut short: ask for less, e.g. a smaller limit, one kind or one category]"
     }
 }
 

@@ -76,6 +76,10 @@ final class AssistantProviderTests: XCTestCase {
             _ = try await PriorityClient(ranked: [badRequest, working]).complete(instructions: "", prompt: "")
         }
         XCTAssertTrue(PriorityClient.shouldTryNext(after: URLError(.notConnectedToInternet)))
+        XCTAssertTrue(PriorityClient.shouldTryNext(after: AssistantError.contextTooLong))
+        let overflow: JSONValue = ["error": ["message": "prompt is too long: 250000 tokens > 200000 maximum"]]
+        XCTAssertEqual(URLSessionJSONTransport.failure(status: 400, reply: overflow), .contextTooLong)
+        XCTAssertEqual(URLSessionJSONTransport.failure(status: 400, reply: ["error": ["message": "bad"]]), .provider(status: 400, message: "bad"))
     }
 
     func testChangingToolsWaitForTheOwner() async {

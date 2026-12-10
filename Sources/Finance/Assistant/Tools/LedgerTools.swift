@@ -4,8 +4,9 @@ import Foundation
 /// asks the owner first). Account numbers, card digits and bank references are never handed out.
 @MainActor
 final class LedgerTools: ToolSource {
-    private static let origin = "Finance"
+    static let origin = "Finance"
     private static let listLimit = 150
+    private static let defaultListCount = 40
 
     private let ledger: TransactionLedger
     private let calendar: Calendar
@@ -36,6 +37,7 @@ final class LedgerTools: ToolSource {
                 "month": Self.monthProperty,
                 "kind": ["type": "string", "enum": ["expense", "income", "transfer-out", "refund"]],
                 "category": ["type": "string", "description": "Only this category"],
+                "limit": ["type": "integer", "description": "How many, newest first (default 40, at most 150)"],
             ]
         ),
         Self.tool(
@@ -75,8 +77,9 @@ final class LedgerTools: ToolSource {
             (kind == nil || entry.transaction?.kind.rawValue == kind)
                 && (category == nil || entry.category?.caseInsensitiveCompare(category ?? "") == .orderedSame)
         }
-        let rows = LedgerReport(entries: chosen, month: month).rows.prefix(Self.listLimit)
-        let note: JSONValue = chosen.count > Self.listLimit ? .string("Only the newest \(Self.listLimit) shown.") : .null
+        let count = min(Self.listLimit, max(1, arguments["limit"]?.numberValue.map(Int.init) ?? Self.defaultListCount))
+        let rows = LedgerReport(entries: chosen, month: month).rows.prefix(count)
+        let note: JSONValue = chosen.count > count ? .string("Only the newest \(count) of \(chosen.count) shown.") : .null
         return ToolResult(text: JSONValue.object(["transactions": .array(Array(rows)), "note": note]).encodedText, isError: false)
     }
 
