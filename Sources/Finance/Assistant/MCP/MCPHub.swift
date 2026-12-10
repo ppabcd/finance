@@ -50,6 +50,7 @@ final class MCPHub: ObservableObject {
 
     @Published private(set) var states: [UUID: ServerState] = [:]
     @Published private(set) var signingIn: UUID?
+    private var signInTask: Task<Void, Never>?
     private var connected: [UUID: MCPToolSource] = [:]
     let tokens: MCPTokenStore
 
@@ -58,16 +59,29 @@ final class MCPHub: ObservableObject {
     }
 
     /// Opens the browser to sign in, then connects. Only from the settings, where the owner asked for it.
-    func signIn(_ config: MCPServerConfig) async {
+    /// A sign-in already under way is cancelled first, so a stuck one never blocks the next.
+    func signIn(_ config: MCPServerConfig) {
+        signInTask?.cancel()
         let challenge: String? = if case .needsSignIn(let challenge) = states[config.id] { challenge } else { nil }
         signingIn = config.id
-        defer { signingIn = nil }
-        do {
-            try await MCPSignIn(store: tokens).signIn(to: config, challenge: challenge)
-            await inspect(config)
-        } catch {
-            states[config.id] = .failed(error.localizedDescription)
+        signInTask = Task {
+            do {
+                try await MCPSignIn(store: tokens).signIn(to: config, challenge: challenge)
+                guard !Task.isCancelled else { return }
+                signingIn = nil
+                await inspect(config)
+            } catch {
+                guard !Task.isCancelled else { return }
+                signingIn = nil
+                states[config.id] = .failed("Sign-in didn't finish: \(error.localizedDescription)")
+            }
         }
+    }
+
+    func cancelSignIn() {
+        signInTask?.cancel()
+        signInTask = nil
+        signingIn = nil
     }
 
     func signOut(_ config: MCPServerConfig) {

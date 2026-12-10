@@ -19,7 +19,8 @@ struct MCPSignIn {
             let clientID = try await clientID(for: config, at: authServer, redirect: redirect)
             let request = AuthorizationRequest(clientID: clientID, redirect: redirect, resource: config.url)
             openBrowser(request.url(at: authServer, scope: Self.scope(in: challenge) ?? authServer.scopes.joined(separator: " ")))
-            let code = try request.code(from: try await loopback.callback())
+            let returned = try await withTaskCancellationHandler { try await loopback.callback() } onCancel: { loopback.cancel() }
+            let code = try request.code(from: returned)
             let grant = OAuthGrant(accessToken: "", clientID: clientID, tokenEndpoint: authServer.tokenEndpoint, resource: config.url)
             let (response, _) = try await http.post(authServer.tokenEndpoint, form: request.tokenForm(code: code))
             try store.save(try grant.updated(with: response), for: config.id)
