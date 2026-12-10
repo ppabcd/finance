@@ -24,7 +24,8 @@ final class MonthSummaryTests: XCTestCase {
         XCTAssertEqual(summary.spent, ["IDR": 130_000, "USD": 5])
         XCTAssertEqual(summary.received, ["IDR": 1_000_000])
         XCTAssertEqual(summary.unreadCount, 1)
-        XCTAssertEqual(MonthTotalsLine.formatted(["USD": 5, "IDR": 130_000]).first, "R", "rupiah comes first")
+        let rupiah = MoneyText.formatted(Money(amount: 130_000, currency: "IDR"))
+        XCTAssertTrue(MonthTotalsLine.formatted(["USD": 5, "IDR": 130_000]).hasPrefix(rupiah), "rupiah comes first, in any region")
     }
 
     func testMidnightOnTheFirstBelongsToTheNewMonthOnly() {
