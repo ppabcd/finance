@@ -125,7 +125,10 @@ final class Assistant: ObservableObject {
     }
 
     private func converse(_ request: ConversationRequest) async throws -> PriorityClient.Answer {
-        let sources: [ToolSource] = [LedgerTools(ledger: ledger)] + (await hub.sources(for: settings.mcpServers))
+        let display = DisplayTools { [weak self] visual in
+            self?.append(ChatEntry(role: .visual, text: visual.title, visual: visual))
+        }
+        let sources: [ToolSource] = [LedgerTools(ledger: ledger), display] + (await hub.sources(for: settings.mcpServers))
         toolBox.use(sources, preapproved: settings.preapprovedTools)
         let answer = try await models.converse(request, tools: toolBox)
         noteActivity(of: answer)

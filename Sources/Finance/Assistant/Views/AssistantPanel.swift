@@ -125,7 +125,9 @@ struct ChatBubble: View {
             }
             .textSelection(.enabled)
         case .assistant:
-            Text(LocalizedStringKey(entry.text)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+            MarkdownText(text: entry.text)
+        case .visual:
+            if let visual = entry.visual { VisualCard(visual: visual) }
         case .activity:
             Text(entry.text).font(.caption).foregroundStyle(.secondary)
         }

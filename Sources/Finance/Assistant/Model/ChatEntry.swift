@@ -7,12 +7,15 @@ struct ChatEntry: Codable, Equatable, Identifiable {
         case assistant
         /// A tool the assistant used, or a note from the app (an error, a refusal).
         case activity
+        /// A table, chart or figures the assistant drew; its text is the title.
+        case visual
     }
 
     var id = UUID()
     let role: Role
     let text: String
     var date = Date()
+    var visual: AssistantVisual?
 }
 
 /// The assistant's sealed file: settings, the conversation, and the monthly reports.
@@ -38,7 +41,7 @@ struct ConversationTurn: Equatable {
             switch entry.role {
             case .owner: ConversationTurn(speaker: .owner, text: entry.text)
             case .assistant: ConversationTurn(speaker: .assistant, text: entry.text)
-            case .activity: nil
+            case .activity, .visual: nil
             }
         }
         .suffix(count)
