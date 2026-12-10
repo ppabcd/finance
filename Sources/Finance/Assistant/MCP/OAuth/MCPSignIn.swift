@@ -18,7 +18,7 @@ struct MCPSignIn {
         do {
             let clientID = try await clientID(for: config, at: authServer, redirect: redirect)
             let request = AuthorizationRequest(clientID: clientID, redirect: redirect, resource: config.url)
-            openBrowser(request.url(at: authServer, scope: Self.scope(in: challenge) ?? authServer.scopes.joined(separator: " ")))
+            openBrowser(request.url(at: authServer, scope: Self.requestedScope(challenge: challenge, supported: authServer.scopes)))
             let returned = try await withTaskCancellationHandler { try await loopback.callback() } onCancel: { loopback.cancel() }
             let code = try request.code(from: returned)
             let grant = OAuthGrant(accessToken: "", clientID: clientID, tokenEndpoint: authServer.tokenEndpoint, resource: config.url)
@@ -44,6 +44,15 @@ struct MCPSignIn {
         ])
         guard let clientID = response["client_id"]?.stringValue else { throw OAuthError.noClientID }
         return clientID
+    }
+
+    /// The 401's scope plus every scope the server supports. A 401 names the least a server needs
+    /// (often only reading); asking for all lets its consent page offer the rest, which the owner
+    /// can still decline there.
+    static func requestedScope(challenge: String?, supported: [String]) -> String {
+        var scopes = scope(in: challenge)?.split(separator: " ").map(String.init) ?? []
+        for scope in supported where !scopes.contains(scope) { scopes.append(scope) }
+        return scopes.joined(separator: " ")
     }
 
     /// The scope a 401 asked for, if it named one.
