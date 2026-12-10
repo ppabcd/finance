@@ -49,6 +49,8 @@ final class MCPOAuthTests: XCTestCase {
         XCTAssertEqual(server.tokenEndpoint.absoluteString, "https://auth.example/token")
         XCTAssertEqual(server.registrationEndpoint?.absoluteString, "https://auth.example/register")
         XCTAssertEqual(MCPSignIn.scope(in: challenge), "read")
+        XCTAssertEqual(MCPSignIn.requestedScope(challenge: challenge, supported: server.scopes), "read write")
+        XCTAssertEqual(MCPSignIn.requestedScope(challenge: nil, supported: []), "")
     }
 
     func testSignInPagesMustBeHTTPS() {
