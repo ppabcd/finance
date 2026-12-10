@@ -38,7 +38,8 @@ struct TransactionRow: View {
         guard let transaction = entry.transaction else { return "Not read yet · \(entry.receipt.from)" }
         let date = transaction.occurredAt.formatted(date: .abbreviated, time: .shortened)
         let ownTransfer = entry.isOwnTransfer ? entry.ownTransferBank.map { "To my \($0)" } ?? "Between my accounts" : nil
-        return [date, entry.category, transaction.channel, ownTransfer].compactMap { $0 }.joined(separator: " · ")
+        return [date, BankNames.name(of: entry), entry.category, transaction.channel, ownTransfer]
+            .compactMap { $0 }.joined(separator: " · ")
     }
 
     private var symbol: String {

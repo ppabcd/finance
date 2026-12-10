@@ -70,6 +70,7 @@ final class AssistantModelTests: XCTestCase {
         transaction.reference = "REF-SECRET-1"
         let month = DateInterval(start: Date(timeIntervalSince1970: -86400), duration: 3 * 86400)
         let report = LedgerReport(entries: [LedgerEntry(id: "e", receipt: receipt(), transaction: transaction)], month: month)
+        XCTAssertNotNil(report.rows.first?["bank"]?.stringValue)
         let text = JSONValue.array(report.rows).encodedText + report.summary.encodedText
         XCTAssertFalse(text.contains("1234567890"))
         XCTAssertFalse(text.contains("9876"))

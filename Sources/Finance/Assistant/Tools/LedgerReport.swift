@@ -18,6 +18,7 @@ struct LedgerReport {
             "unread_receipts": .number(Double(totals.unreadCount)),
             "own_transfers": .number(Double(entries.filter(\.isOwnTransfer).count)),
             "spent_by_category": grouped(by: { $0.category ?? "Uncategorized" }),
+            "spent_by_bank": grouped(by: { BankNames.name(of: $0) }),
             "top_counterparties": grouped(by: { $0.transaction?.counterparty.map(SensitiveText.masked) ?? "Unknown" }),
         ]
     }
@@ -31,6 +32,7 @@ struct LedgerReport {
                 "kind": .string(transaction.kind.rawValue),
                 "amount": .number(NSDecimalNumber(decimal: transaction.amount.amount).doubleValue),
                 "currency": .string(transaction.amount.currency),
+                "bank": .string(BankNames.name(of: entry)),
                 "counterparty": transaction.counterparty.map { .string(SensitiveText.masked($0)) } ?? .null,
                 "channel": transaction.channel.map(JSONValue.string) ?? .null,
                 "category": entry.category.map(JSONValue.string) ?? .null,

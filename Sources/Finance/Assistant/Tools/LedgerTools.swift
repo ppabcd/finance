@@ -32,11 +32,12 @@ final class LedgerTools: ToolSource {
         Self.tool(
             "list_transactions",
             "The transactions of one month, newest first, optionally only one kind or category. "
-                + "Each has an id (for set_category), date, kind, amount, currency, counterparty and category.",
+                + "Each has an id (for set_category), date, kind, amount, currency, bank, counterparty and category.",
             properties: [
                 "month": Self.monthProperty,
                 "kind": ["type": "string", "enum": ["expense", "income", "transfer-out", "refund"]],
                 "category": ["type": "string", "description": "Only this category"],
+                "bank": ["type": "string", "description": "Only this bank or e-wallet, e.g. BCA or blu"],
                 "limit": ["type": "integer", "description": "How many, newest first (default 40, at most 150)"],
             ]
         ),
@@ -71,16 +72,21 @@ final class LedgerTools: ToolSource {
 
     private func list(_ arguments: JSONValue) throws -> ToolResult {
         let (month, entries) = try monthEntries(arguments)
-        let kind = arguments["kind"]?.stringValue
-        let category = arguments["category"]?.stringValue
-        let chosen = entries.filter { entry in
-            (kind == nil || entry.transaction?.kind.rawValue == kind)
-                && (category == nil || entry.category?.caseInsensitiveCompare(category ?? "") == .orderedSame)
-        }
+        let chosen = entries.filter { Self.matches($0, arguments) }
         let count = min(Self.listLimit, max(1, arguments["limit"]?.numberValue.map(Int.init) ?? Self.defaultListCount))
         let rows = LedgerReport(entries: chosen, month: month).rows.prefix(count)
         let note: JSONValue = chosen.count > count ? .string("Only the newest \(count) of \(chosen.count) shown.") : .null
         return ToolResult(text: JSONValue.object(["transactions": .array(Array(rows)), "note": note]).encodedText, isError: false)
+    }
+
+    /// The list's filters: kind and category exactly, bank by part of its name ("BCA" finds "BCA (myBCA)").
+    private static func matches(_ entry: LedgerEntry, _ arguments: JSONValue) -> Bool {
+        let kind = arguments["kind"]?.stringValue
+        let category = arguments["category"]?.stringValue
+        let bank = arguments["bank"]?.stringValue
+        return (kind == nil || entry.transaction?.kind.rawValue == kind)
+            && (category == nil || entry.category?.caseInsensitiveCompare(category ?? "") == .orderedSame)
+            && (bank == nil || BankNames.name(of: entry).localizedCaseInsensitiveContains(bank ?? ""))
     }
 
     private func setCategory(_ arguments: JSONValue) throws -> ToolResult {

@@ -129,3 +129,14 @@ final class ReceiptSimulationTests: XCTestCase {
         XCTAssertEqual(ReceiptSimulation.requestedFiles(in: arguments).map(\.lastPathComponent), ["a.json", "b.json"])
     }
 }
+
+@MainActor
+final class BankNamesTests: XCTestCase {
+    func testTheTemplateNamesTheBankAndTheSenderIsTheFallback() {
+        let read = Transaction(kind: .expense, amount: Money(amount: 1, currency: "IDR"), occurredAt: Date(), source: "id.bca/qris")
+        let receipt = SealedReceipt(from: "bca@bca.co.id", domain: "bca.co.id", subject: "s", date: "d")
+        let names = ["id.bca": "BCA (myBCA)"]
+        XCTAssertEqual(BankNames.name(of: LedgerEntry(id: "a", receipt: receipt, transaction: read), templates: names), "BCA (myBCA)")
+        XCTAssertEqual(BankNames.name(of: LedgerEntry(id: "b", receipt: receipt, transaction: nil), templates: names), "bca.co.id")
+    }
+}
