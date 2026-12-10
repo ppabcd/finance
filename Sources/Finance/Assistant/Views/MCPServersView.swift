@@ -19,6 +19,9 @@ struct MCPServersView: View {
                 Divider()
             }
             Button("Add Server…") { editing = MCPServerConfig() }.controlSize(.small)
+            if !assistant.isEnabled {
+                Text("Turn the assistant on in the Assistant tab to use MCP servers.").font(.caption).foregroundStyle(.orange)
+            }
             if !assistant.settings.preapprovedTools.isEmpty { preapproved }
         }
         .disabled(!assistant.isEnabled)
@@ -77,13 +80,18 @@ struct MCPServerRow: View {
         }
     }
 
-    private var signInPrompt: some View {
-        HStack {
-            Text("This server needs you to sign in. Your browser opens; Finance keeps the token in the Keychain.")
-                .font(.caption).foregroundStyle(.secondary)
-            Button("Sign In…") { Task { await hub.signIn(server) } }
-                .controlSize(.small)
-                .disabled(hub.signingIn != nil)
+    @ViewBuilder private var signInPrompt: some View {
+        if hub.signingIn == server.id {
+            HStack {
+                Text("Waiting for you to sign in in your browser…").font(.caption).foregroundStyle(.secondary)
+                Button("Cancel", action: hub.cancelSignIn).controlSize(.small)
+            }
+        } else {
+            HStack {
+                Text("This server needs you to sign in. Your browser opens; Finance keeps the token in the Keychain.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button("Sign In…") { hub.signIn(server) }.controlSize(.small)
+            }
         }
     }
 
