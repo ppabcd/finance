@@ -11,12 +11,18 @@ struct LedgerEntry: Codable, Equatable, Identifiable {
     var marking: OwnTransferMarking?
     /// The bank the owner said the money went to, when the receipt doesn't say.
     var ownBank: String?
+    /// What the money was for (Food, Transport, ...), set by the owner or the assistant.
+    var category: String?
+    /// The assistant read this receipt and found no transaction in it, so it isn't sent again on its own.
+    var assistantFoundNothing: Bool?
 }
 
 /// Everything in the ledger file: the receipts, and the owner's accounts at other banks.
 struct LedgerContents: Codable, Equatable {
     var entries: [LedgerEntry] = []
     var ownAccounts: [OwnAccount] = []
+    /// The owner's categories, in their order; nil until they change the starting list.
+    var customCategories: [String]?
 }
 
 protocol TransactionVault {
@@ -60,8 +66,9 @@ protocol LedgerKeyStore {
     func newKey() throws -> SymmetricKey
 }
 
+/// A 256-bit key in one Keychain item: the ledger's by default, the assistant's with its own item.
 struct KeychainLedgerKeyStore: LedgerKeyStore {
-    private let item = KeychainItem(service: "id.rezajuliandri.finance.ledger", account: "ledger-key")
+    var item = KeychainItem(service: "id.rezajuliandri.finance.ledger", account: "ledger-key")
 
     func existingKey() throws -> SymmetricKey? {
         try item.load().map { SymmetricKey(data: $0) }

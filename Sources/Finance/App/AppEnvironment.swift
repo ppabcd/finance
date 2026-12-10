@@ -6,6 +6,9 @@ final class AppNavigation: ObservableObject {
     @Published var isShowingSettings = false
     /// False while the main window is closed, so its views drop the ledger like the popover does.
     @Published var isWindowOpen = false
+    @Published var isShowingAssistant = false
+    /// The month the ledger shows, which the assistant's report follows.
+    @Published var month = MonthSummary.month(containing: .now)
     var onOpenMainWindow: () -> Void = {}
 
     func openMainWindow() {
@@ -27,6 +30,7 @@ struct AppObjects {
     let relayUpdates: RelayAutoUpdater
     let cloudflareSetup: CloudflareSetupSession
     let navigation: AppNavigation
+    let assistant: Assistant
 }
 
 struct AppEnvironment: ViewModifier {
@@ -40,5 +44,8 @@ struct AppEnvironment: ViewModifier {
             .environmentObject(objects.relayUpdates)
             .environmentObject(objects.cloudflareSetup)
             .environmentObject(objects.navigation)
+            .environmentObject(objects.assistant)
+            .environmentObject(objects.assistant.toolBox)
+            .environmentObject(objects.assistant.hub)
     }
 }

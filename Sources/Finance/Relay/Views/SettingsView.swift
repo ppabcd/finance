@@ -3,7 +3,7 @@ import SwiftUI
 /// Everything around the ledger, as a sheet over the main window. The Cloudflare setup takes the
 /// whole sheet while it runs.
 struct SettingsView: View {
-    private static let size = CGSize(width: 580, height: 540)
+    private static let size = CGSize(width: 640, height: 580)
 
     @EnvironmentObject private var cloudflareSetup: CloudflareSetupSession
     @EnvironmentObject private var feed: RelayFeed
@@ -33,6 +33,9 @@ struct SettingsView: View {
                 .disabled(feed.state == .notConfigured)
             scrolling { TransactionBanksView() }.tabItem { Text("Banks") }
                 .disabled(feed.state == .notConfigured)
+            scrolling { CategoriesSettingsView() }.tabItem { Text("Categories") }
+            scrolling { AssistantSettingsView() }.tabItem { Text("Assistant") }
+            scrolling { MCPServersView() }.tabItem { Text("MCP") }
             scrolling { GeneralSettingsView() }.tabItem { Text("General") }
         }
         .padding(12)

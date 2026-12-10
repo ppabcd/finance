@@ -17,7 +17,9 @@ SPDX-License-Identifier: AGPL-3.0-only
 ## What Finance is, and isn't
 
 Finance **is** a personal ledger of money in and out of your own accounts, as your banks' receipts
-describe it, with month totals, and transfers between your own accounts kept out of both.
+describe it, with month totals, your own categories, and transfers between your own accounts kept
+out of both. An optional assistant answers questions about your money, writes monthly reports,
+categorizes transactions and reads receipts no template knows, with the models and MCP tools you choose.
 
 Finance **is not** a budgeting app, a bank connection (it never logs in to a bank), a bookkeeping or
 tax tool, or a sync service. It only knows what your banks email you, and only from the moment you
@@ -53,7 +55,8 @@ templates fix older receipts too (the ↻ button reads every stored receipt agai
 ## Privacy and security model
 
 - **Your infrastructure only.** The relay is a Worker in your Cloudflare account. Nothing goes to the
-  authors of Finance or to any other third party. No model or LLM reads your mail, locally or in the cloud.
+  authors of Finance or to any other third party. Templates read your receipts, not a model: the
+  optional assistant (below) is off until you turn it on, and you choose where it runs.
 - **What the Worker sees.** Each forwarded email passes through the Worker's memory while it checks
   the sender and extracts the text. It never logs or stores readable mail. It stores only the
   **sealed** copy (X25519 + HKDF-SHA256 + AES-256-GCM, to a key only your Mac holds), for at most
@@ -79,6 +82,23 @@ templates fix older receipts too (the ↻ button reads every stored receipt agai
 - **What Gmail and Cloudflare see.** Google already has your bank emails; forwarding them sends a
   copy through Cloudflare Email Routing to your Worker. If that is more exposure than you want, don't
   use Finance.
+
+- **The assistant** (optional, off by default; Settings → Assistant). You list models in priority
+  order; when one can't answer (quota used up, rate limit, refused key, outage, no network) the next
+  one tries. **Apple Intelligence** and **Ollama** run on this Mac. **Anthropic, OpenAI, DeepSeek,
+  OpenRouter** or another OpenAI-compatible endpoint receive what a request needs: amounts, dates,
+  kinds, categories and counterparty names, and, for a receipt no template reads, that email's text.
+  Before anything leaves the Mac, runs of eight or more digits (account, card and phone numbers) are
+  cut to their last four; your own account and card digits and bank references are never sent.
+  API keys are typed in the app and kept in the Keychain, one item per entry. Settings, MCP server
+  tokens, the conversation and monthly reports are in `assistant.sealed`, encrypted like the ledger,
+  and dropped from memory when the app locks. Only HTTPS endpoints, or plain HTTP to localhost.
+- **MCP servers** you add give the assistant more tools; the model chooses which to call. Tools a
+  server marks read-only run at once; every other call shows its arguments and waits for **Allow
+  Once / Always Allow / Deny**. A stdio server is a program run with your rights: add only ones you trust.
+  HTTP servers that need a login use **Sign In**: OAuth 2.1 in your browser with PKCE and a one-time
+  state, the redirect caught on 127.0.0.1 only, the token bound to that server (RFC 8707). Tokens are
+  kept in the Keychain, refreshed when they expire, and removed with **Sign Out**.
 
 Found a vulnerability? See [SECURITY.md](SECURITY.md).
 
@@ -167,7 +187,8 @@ always masked: never commit a real receipt.
 - Receipts are recorded while Finance runs. Meanwhile the Worker keeps them for up to 7 days; turn on
   Open at Login (Settings → General) so nothing expires.
 - One Mac per relay: setting up again on another Mac replaces the key.
-- No export, categories or budgets yet.
+- No export or budgets yet. Categories are yours to edit (Settings → Categories).
+- Readings and categories from a model can be wrong: readings are marked for review.
 - **No automatic app updates** in this version: update by pulling and building again. The relay
   Worker has its own update path (above).
 

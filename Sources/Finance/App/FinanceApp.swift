@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import SwiftUI
 
 @main
@@ -18,18 +19,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var objects: AppObjects?
     private var popoverController: PopoverController?
     private var windowController: MainWindowController?
+    private var lockFollower: AnyCancellable?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainMenu.install(target: self)
-        let feed = RelayFeed(vault: RelayConfigVault())
-        let objects = AppObjects(
-            appLock: AppLock(authenticator: DeviceOwnerAuthenticator()),
-            feed: feed,
-            ledger: Self.startFeed(feed),
-            relayUpdates: Self.startRelayUpdates(for: feed),
-            cloudflareSetup: CloudflareSetupSession(feed: feed),
-            navigation: AppNavigation()
-        )
+        let objects = Self.makeObjects()
         let windowController = MainWindowController(objects: objects)
         let popoverController = PopoverController()
         objects.navigation.onOpenMainWindow = { [weak windowController, weak popoverController] in
@@ -40,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             GlanceView().modifier(AppEnvironment(objects: objects)).environmentObject(popoverController)
         )
         windowController.show()
+        lockFollower = Self.follow(objects.appLock, with: objects.assistant)
         self.objects = objects
         self.popoverController = popoverController
         self.windowController = windowController
@@ -57,6 +52,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func showSettings(_ sender: Any?) {
         objects?.navigation.openSettings()
+    }
+
+    @objc func importReceipts(_ sender: Any?) {
+        guard let objects else { return }
+        Task { await ReceiptImport.chooseAndRecord(ledger: objects.ledger, lock: objects.appLock) }
+    }
+
+    private static func makeObjects() -> AppObjects {
+        let feed = RelayFeed(vault: RelayConfigVault())
+        let ledger = startFeed(feed)
+        let assistant = Assistant(
+            store: AssistantVault(file: AssistantVault.standardFile), keys: KeychainAPIKeyStore(), ledger: ledger
+        )
+        ledger.onRecorded = { [weak assistant] in assistant?.ledgerDidRecord() }
+        return AppObjects(
+            appLock: AppLock(authenticator: DeviceOwnerAuthenticator()),
+            feed: feed,
+            ledger: ledger,
+            relayUpdates: startRelayUpdates(for: feed),
+            cloudflareSetup: CloudflareSetupSession(feed: feed),
+            navigation: AppNavigation(),
+            assistant: assistant
+        )
+    }
+
+    /// Locking drops the assistant's conversation, settings and MCP servers along with the ledger.
+    private static func follow(_ appLock: AppLock, with assistant: Assistant) -> AnyCancellable {
+        appLock.$isLocked.sink { [weak assistant] isLocked in
+            if isLocked { assistant?.forget() }
+        }
     }
 
     private static func startRelayUpdates(for feed: RelayFeed) -> RelayAutoUpdater {

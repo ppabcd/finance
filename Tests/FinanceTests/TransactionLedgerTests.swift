@@ -25,6 +25,21 @@ final class TransactionLedgerTests: XCTestCase {
         XCTAssertNil(onDisk.range(of: Data(receipt.subject.utf8)), "the file must not hold readable text")
     }
 
+    func testImportedReceiptsAreRecordedOnce() throws {
+        let vault = EncryptedFileTransactionVault(file: temporaryFile(), keys: MemoryKeyStore())
+        let ledger = makeLedger(vault: vault)
+        try ledger.record(try fixtureReceipt("qris"), deliveryID: "from-the-relay")
+        let receipts = try ["qris", "refund"].map { name -> String in
+            let receipt = try String(decoding: JSONEncoder().encode(fixtureReceipt(name)), as: UTF8.self)
+            return #"{"id":"\#(name)","receipt":\#(receipt)}"#
+        }
+        let file = try ReceiptImportFile.read(Data(#"{"kind":"finance-receipts","version":1,"receipts":[\#(receipts.joined(separator: ","))]}"#.utf8))
+
+        XCTAssertEqual(try ReceiptImport.record(file, in: ledger), ReceiptImportOutcome(added: 1, alreadyStored: 1))
+        XCTAssertEqual(try ReceiptImport.record(file, in: ledger), ReceiptImportOutcome(added: 0, alreadyStored: 2))
+        XCTAssertThrowsError(try ReceiptImportFile.read(Data(#"{"kind":"other","receipts":[]}"#.utf8)))
+    }
+
     func testAFileWhoseKeyIsGoneIsNotOverwritten() throws {
         let file = temporaryFile()
         try EncryptedFileTransactionVault(file: file, keys: MemoryKeyStore()).saveContents(LedgerContents())
@@ -112,5 +127,16 @@ final class ReceiptSimulationTests: XCTestCase {
     func testReadsEveryRequestedFile() {
         let arguments = ["app", "--simulate-receipt", "a.json", "--other", "--simulate-receipt", "b.json", "--simulate-receipt"]
         XCTAssertEqual(ReceiptSimulation.requestedFiles(in: arguments).map(\.lastPathComponent), ["a.json", "b.json"])
+    }
+}
+
+@MainActor
+final class BankNamesTests: XCTestCase {
+    func testTheTemplateNamesTheBankAndTheSenderIsTheFallback() {
+        let read = Transaction(kind: .expense, amount: Money(amount: 1, currency: "IDR"), occurredAt: Date(), source: "id.bca/qris")
+        let receipt = SealedReceipt(from: "bca@bca.co.id", domain: "bca.co.id", subject: "s", date: "d")
+        let names = ["id.bca": "BCA (myBCA)"]
+        XCTAssertEqual(BankNames.name(of: LedgerEntry(id: "a", receipt: receipt, transaction: read), templates: names), "BCA (myBCA)")
+        XCTAssertEqual(BankNames.name(of: LedgerEntry(id: "b", receipt: receipt, transaction: nil), templates: names), "bca.co.id")
     }
 }
