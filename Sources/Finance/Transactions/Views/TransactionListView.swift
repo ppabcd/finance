@@ -6,7 +6,7 @@ struct TransactionListView: View {
     @EnvironmentObject private var ledger: TransactionLedger
     @EnvironmentObject private var navigation: AppNavigation
     @State private var failure: String?
-    @State private var month = MonthSummary.month(containing: .now)
+    @EnvironmentObject private var assistant: Assistant
 
     var body: some View {
         VStack(spacing: 0) {
@@ -22,11 +22,16 @@ struct TransactionListView: View {
 
     private var header: some View {
         HStack(alignment: .top, spacing: 8) {
-            MonthHeader(month: $month, summary: MonthSummary(of: ledger.entries, in: month))
+            MonthHeader(month: $navigation.month, summary: MonthSummary(of: ledger.entries, in: navigation.month))
             Spacer()
             Button { attempt(ledger.rereadAll) } label: { Image(systemName: "arrow.clockwise") }
                 .buttonStyle(.borderless)
                 .help("Read every stored receipt again with the current templates")
+            if assistant.isEnabled {
+                Button { navigation.isShowingAssistant.toggle() } label: { Image(systemName: "sparkles") }
+                    .buttonStyle(.borderless)
+                    .help(navigation.isShowingAssistant ? "Hide the assistant" : "Show the assistant")
+            }
             Button(action: navigation.openSettings) { Image(systemName: "gearshape") }
                 .buttonStyle(.borderless)
                 .help("Relay, Gmail, banks and lock settings")
@@ -55,7 +60,7 @@ struct TransactionListView: View {
     }
 
     private var monthEntries: [LedgerEntry] {
-        ledger.entries.filter { month.holds($0.occurredDate) }
+        ledger.entries.filter { navigation.month.holds($0.occurredDate) }
     }
 
     private func attempt(_ change: () throws -> Void) {
@@ -74,8 +79,14 @@ struct TransactionMenu: View {
     let onFailure: (String?) -> Void
 
     @EnvironmentObject private var ledger: TransactionLedger
+    @EnvironmentObject private var assistant: Assistant
 
     var body: some View {
+        if entry.transaction != nil {
+            Menu("Category") { categoryChoices }
+        } else if assistant.isEnabled {
+            Button("Read with Assistant") { assistant.readReceipt(entry) }.disabled(assistant.isWorking)
+        }
         if entry.isOwnTransfer {
             Button("Not a Transfer to My Account") { attempt { try ledger.unmarkOwnTransfer(entry) } }
         }
@@ -89,6 +100,17 @@ struct TransactionMenu: View {
         }
         Divider()
         Button("Delete", role: .destructive) { attempt { try ledger.delete(entry) } }
+    }
+
+    @ViewBuilder
+    private var categoryChoices: some View {
+        ForEach(ledger.categories, id: \.self) { name in
+            Toggle(name, isOn: Binding(get: { entry.category == name }, set: { chosen in
+                attempt { try ledger.setCategory(chosen ? name : nil, forEntryID: entry.id) }
+            }))
+        }
+        Divider()
+        Button("None") { attempt { try ledger.setCategory(nil, forEntryID: entry.id) } }
     }
 
     /// The bank the receipt names first, then the banks the app has templates for.

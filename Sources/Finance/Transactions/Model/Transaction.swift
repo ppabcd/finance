@@ -35,3 +35,12 @@ enum TransactionValue: Codable, Equatable {
     case money(Money)
     case date(Date)
 }
+
+extension Transaction {
+    /// Readings the assistant made start their source with this.
+    static let assistantSourcePrefix = "assistant/"
+
+    var isAssistantReading: Bool {
+        source.hasPrefix(Self.assistantSourcePrefix)
+    }
+}

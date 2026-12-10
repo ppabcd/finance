@@ -8,8 +8,11 @@ import Foundation
 final class TransactionLedger: ObservableObject {
     @Published private(set) var entries: [LedgerEntry] = []
     @Published private(set) var ownAccounts: [OwnAccount] = []
+    @Published private(set) var categories: [String] = SpendingCategory.defaults
     @Published private(set) var loadError: String?
 
+    /// Told after a new receipt is stored, e.g. so the assistant can categorize it.
+    var onRecorded: () -> Void = {}
     private let vault: TransactionVault
     private let makeReader: () -> TransactionReader
     private var isShowing = false
@@ -57,6 +60,7 @@ final class TransactionLedger: ObservableObject {
         guard !contents.entries.contains(where: { $0.id == deliveryID || $0.duplicates(entry) }) else { return false }
         contents.entries.append(entry)
         try save(contents)
+        onRecorded()
         return true
     }
 
@@ -67,9 +71,38 @@ final class TransactionLedger: ObservableObject {
         try change { contents in
             contents.entries = contents.entries.map { entry in
                 var reread = entry
-                reread.transaction = reader.transaction(from: VerifiedEmail(receipt: entry.receipt))
+                let templateReading = reader.transaction(from: VerifiedEmail(receipt: entry.receipt))
+                // A reading the assistant made stays until a template can read the receipt itself.
+                reread.transaction = templateReading ?? entry.transaction.flatMap { $0.isAssistantReading ? $0 : nil }
                 return reread.applying(contents.ownAccounts)
             }
+        }
+    }
+
+    /// The stored contents, also while no view shows the list (for the assistant's tools).
+    func storedContents() throws -> LedgerContents {
+        try vault.loadContents()
+    }
+
+    /// Adds, renames, removes or reorders categories; entries follow a rename and lose a removed one.
+    func editCategories(_ edit: (inout LedgerContents) throws -> Void) throws {
+        try change(edit)
+    }
+
+    func setCategory(_ category: String?, forEntryID id: String) throws {
+        try edit(id: id) { $0.category = category }
+    }
+
+    func noteAssistantFoundNothing(forEntryID id: String) throws {
+        try edit(id: id) { $0.assistantFoundNothing = true }
+    }
+
+    /// Stores what the assistant read from a receipt no template could read.
+    func setAssistantReading(_ transaction: Transaction, forEntryID id: String) throws {
+        try change { contents in
+            guard let index = contents.entries.firstIndex(where: { $0.id == id }) else { return }
+            contents.entries[index].transaction = transaction
+            contents.entries[index] = contents.entries[index].applying(contents.ownAccounts)
         }
     }
 
@@ -115,15 +148,19 @@ final class TransactionLedger: ObservableObject {
     }
 
     private func edit(_ entry: LedgerEntry, _ update: (inout LedgerEntry) -> Void) throws {
+        try edit(id: entry.id, update)
+    }
+
+    private func edit(id: String, _ update: (inout LedgerEntry) -> Void) throws {
         try change { contents in
-            guard let index = contents.entries.firstIndex(where: { $0.id == entry.id }) else { return }
+            guard let index = contents.entries.firstIndex(where: { $0.id == id }) else { return }
             update(&contents.entries[index])
         }
     }
 
-    private func change(_ edit: (inout LedgerContents) -> Void) throws {
+    private func change(_ edit: (inout LedgerContents) throws -> Void) throws {
         var contents = try vault.loadContents()
-        edit(&contents)
+        try edit(&contents)
         try save(contents)
     }
 
@@ -135,6 +172,7 @@ final class TransactionLedger: ObservableObject {
     private func show(_ contents: LedgerContents) {
         entries = contents.entries.sorted { $0.occurredDate > $1.occurredDate }
         ownAccounts = contents.ownAccounts
+        categories = contents.categoryNames
     }
 }
 

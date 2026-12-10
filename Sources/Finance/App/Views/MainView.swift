@@ -6,6 +6,7 @@ struct MainView: View {
     @EnvironmentObject private var appLock: AppLock
     @EnvironmentObject private var feed: RelayFeed
     @EnvironmentObject private var navigation: AppNavigation
+    @EnvironmentObject private var assistant: Assistant
 
     var body: some View {
         content
@@ -21,6 +22,7 @@ struct MainView: View {
         } else {
             unlockedContent
                 .sheet(isPresented: $navigation.isShowingSettings) { SettingsView() }
+                .onAppear(perform: assistant.load)
         }
     }
 
@@ -33,6 +35,11 @@ struct MainView: View {
                     + "Set it up once, then forward your banks' emails from Gmail.",
                 action: .init(title: "Set Up…", onTap: navigation.openSettings)
             )
+        } else if navigation.isShowingAssistant && assistant.isEnabled {
+            HSplitView {
+                TransactionListView().frame(minWidth: 420)
+                AssistantPanel()
+            }
         } else {
             TransactionListView()
         }

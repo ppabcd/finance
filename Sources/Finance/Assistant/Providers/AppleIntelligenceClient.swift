@@ -1,0 +1,134 @@
+import Foundation
+#if canImport(FoundationModels)
+import FoundationModels
+#endif
+
+/// Apple's on-device model: nothing leaves this Mac. Needs macOS 26 and Apple Intelligence turned on.
+/// Its context is small, so only the last few turns go with each message.
+struct AppleIntelligenceClient: LanguageModelClient {
+    static let historyTurns = 4
+
+    static var availability: String? {
+        #if canImport(FoundationModels)
+        guard #available(macOS 26, *) else { return "Apple Intelligence needs macOS 26 or later." }
+        return AppleModelAvailability.problem
+        #else
+        return "This build of Finance was made without Apple Intelligence."
+        #endif
+    }
+
+    func converse(_ request: ConversationRequest, tools: ToolBox) async throws -> String {
+        #if canImport(FoundationModels)
+        guard #available(macOS 26, *) else { throw AssistantError.unavailable(Self.availability ?? "") }
+        if let problem = Self.availability { throw AssistantError.unavailable(problem) }
+        let bridged = await tools.definitions.map { AppleTool(definition: $0, tools: tools) }
+        return try await AppleSession.respond(
+            instructions: request.instructions, prompt: Self.prompt(for: request), tools: bridged
+        )
+        #else
+        throw AssistantError.unavailable(Self.availability ?? "")
+        #endif
+    }
+
+    func complete(instructions: String, prompt: String) async throws -> String {
+        #if canImport(FoundationModels)
+        guard #available(macOS 26, *) else { throw AssistantError.unavailable(Self.availability ?? "") }
+        if let problem = Self.availability { throw AssistantError.unavailable(problem) }
+        return try await AppleSession.respond(instructions: instructions, prompt: prompt, tools: [])
+        #else
+        throw AssistantError.unavailable(Self.availability ?? "")
+        #endif
+    }
+
+    /// Earlier turns as text before the new message: the on-device session starts fresh each time.
+    static func prompt(for request: ConversationRequest) -> String {
+        let earlier = request.history.suffix(historyTurns).map { turn in
+            (turn.speaker == .owner ? "Owner: " : "Assistant: ") + turn.text
+        }
+        guard !earlier.isEmpty else { return request.message }
+        return "Conversation so far:\n" + earlier.joined(separator: "\n") + "\n\nOwner: " + request.message
+    }
+}
+
+#if canImport(FoundationModels)
+@available(macOS 26, *)
+private enum AppleModelAvailability {
+    static var problem: String? {
+        switch SystemLanguageModel.default.availability {
+        case .available: nil
+        case .unavailable(.deviceNotEligible): "This Mac can't run Apple Intelligence."
+        case .unavailable(.appleIntelligenceNotEnabled): "Turn on Apple Intelligence in System Settings first."
+        case .unavailable(.modelNotReady): "Apple Intelligence is still downloading its model. Try again later."
+        case .unavailable: "Apple Intelligence isn't available right now."
+        }
+    }
+}
+
+@available(macOS 26, *)
+private enum AppleSession {
+    static func respond(instructions: String, prompt: String, tools: [AppleTool]) async throws -> String {
+        let session = LanguageModelSession(tools: tools, instructions: instructions)
+        return try await session.respond(to: prompt).content
+    }
+}
+
+/// One of the assistant's tools, offered to the on-device model. Arguments arrive as generated
+/// content and go to the tool box as JSON, the same way every provider's calls do.
+@available(macOS 26, *)
+private struct AppleTool: Tool {
+    let name: String
+    let description: String
+    let parameters: GenerationSchema
+    private let tools: ToolBox
+
+    init(definition: ToolDefinition, tools: ToolBox) {
+        name = definition.name
+        description = definition.description
+        parameters = AppleSchema.schema(for: definition)
+        self.tools = tools
+    }
+
+    func call(arguments: GeneratedContent) async throws -> String {
+        let parsed = (try? JSONValue.parse(arguments.jsonString)) ?? [:]
+        let outcome = await tools.call(name: name, arguments: parsed)
+        return outcome.isError ? "Error: \(outcome.text)" : outcome.text
+    }
+}
+
+/// Turns a tool's JSON Schema into Apple's dynamic schema. Anything it can't express becomes text.
+@available(macOS 26, *)
+private enum AppleSchema {
+    static func schema(for definition: ToolDefinition) -> GenerationSchema {
+        let root = dynamic(definition.inputSchema, name: definition.name)
+        let empty = DynamicGenerationSchema(name: definition.name, properties: [])
+        return (try? GenerationSchema(root: root, dependencies: []))
+            ?? (try? GenerationSchema(root: empty, dependencies: []))
+            ?? GeneratedContent.generationSchema
+    }
+
+    static func dynamic(_ schema: JSONValue, name: String) -> DynamicGenerationSchema {
+        if let choices = schema["enum"]?.arrayValue?.compactMap(\.stringValue), !choices.isEmpty {
+            return DynamicGenerationSchema(name: name, description: schema["description"]?.stringValue, anyOf: choices)
+        }
+        switch schema["type"]?.stringValue {
+        case "object": return object(schema, name: name)
+        case "array": return DynamicGenerationSchema(arrayOf: dynamic(schema["items"] ?? [:], name: name + "_item"))
+        case "integer": return DynamicGenerationSchema(type: Int.self)
+        case "number": return DynamicGenerationSchema(type: Double.self)
+        case "boolean": return DynamicGenerationSchema(type: Bool.self)
+        default: return DynamicGenerationSchema(type: String.self)
+        }
+    }
+
+    private static func object(_ schema: JSONValue, name: String) -> DynamicGenerationSchema {
+        let required = Set((schema["required"]?.arrayValue ?? []).compactMap(\.stringValue))
+        let properties = (schema["properties"]?.objectValue ?? [:]).sorted { $0.key < $1.key }.map { key, value in
+            DynamicGenerationSchema.Property(
+                name: key, description: value["description"]?.stringValue,
+                schema: dynamic(value, name: name + "_" + key), isOptional: !required.contains(key)
+            )
+        }
+        return DynamicGenerationSchema(name: name, description: schema["description"]?.stringValue, properties: properties)
+    }
+}
+#endif
