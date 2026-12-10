@@ -68,6 +68,16 @@ final class AssistantVisualTests: XCTestCase {
         XCTAssertEqual(table.rows, [["Makan", "Rp100"]])
     }
 
+    func testAssistantFilesFromBeforeReportVisualsStillOpen() throws {
+        let minimal = try JSONDecoder().decode(AssistantContents.self, from: Data(#"{"reports":{"2026-11":"ok"}}"#.utf8))
+        XCTAssertEqual(minimal.reports["2026-11"], "ok")
+        XCTAssertTrue(minimal.reportVisuals.isEmpty)
+        var saved = AssistantContents()
+        saved.reportVisuals["2026-12"] = [.stats(try StatsVisual(title: "t", figures: [.init(label: "a", value: "1")]))]
+        let reopened = try JSONDecoder().decode(AssistantContents.self, from: JSONEncoder().encode(saved))
+        XCTAssertEqual(reopened, saved)
+    }
+
     func testOlderConversationsStillOpenAndVisualsStayOutOfHistory() throws {
         let old = #"[{"id":"\#(UUID().uuidString)","role":"assistant","text":"hi","date":0}]"#
         let entries = try JSONDecoder().decode([ChatEntry].self, from: Data(old.utf8))

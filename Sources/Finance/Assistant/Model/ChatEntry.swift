@@ -24,6 +24,19 @@ struct AssistantContents: Codable, Equatable {
     var conversation: [ChatEntry] = []
     /// By month, as "2026-12".
     var reports: [String: String] = [:]
+    /// The tables and charts drawn for each month's report.
+    var reportVisuals: [String: [AssistantVisual]] = [:]
+
+    init() {}
+
+    /// Files written before a field existed still open: missing fields take their defaults.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        settings = try container.decodeIfPresent(AssistantSettings.self, forKey: .settings) ?? AssistantSettings()
+        conversation = try container.decodeIfPresent([ChatEntry].self, forKey: .conversation) ?? []
+        reports = try container.decodeIfPresent([String: String].self, forKey: .reports) ?? [:]
+        reportVisuals = try container.decodeIfPresent([String: [AssistantVisual]].self, forKey: .reportVisuals) ?? [:]
+    }
 }
 
 /// A turn of conversation sent to a model: only what was said, not the tool calls behind it.

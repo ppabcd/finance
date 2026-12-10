@@ -76,8 +76,10 @@ enum AssistantInstructions {
         Write the owner's monthly report for \(month). Use get_month_summary and list_transactions. Cover: \
         total spent and received, the biggest categories and counterparties, anything unusual (large or \
         repeated charges, fees), and receipts that couldn't be read. Compare with the month before if its \
-        summary helps. Write text only (this report is saved as text, so don't call show_ tools). Keep it \
-        under 200 words, with short bullet points.
+        summary helps. Draw first: show_figures for the totals (with the change from last month), \
+        show_chart (donut) for spending by category, and show_table for the biggest transactions. \
+        Then write under 120 words of short bullet points on what stands out; don't repeat the numbers \
+        you drew.
         """
     }
 }

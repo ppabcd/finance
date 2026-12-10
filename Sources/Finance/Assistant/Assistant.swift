@@ -72,7 +72,10 @@ final class Assistant: ObservableObject {
     }
 
     func removeReport(for month: DateInterval) {
-        change { $0.reports[MonthKey.key(for: month)] = nil }
+        change {
+            $0.reports[MonthKey.key(for: month)] = nil
+            $0.reportVisuals[MonthKey.key(for: month)] = nil
+        }
     }
 
     func send(_ message: String) {
@@ -90,6 +93,7 @@ final class Assistant: ObservableObject {
         }
     }
 
+    /// Writes the month's report; tables and charts the model draws are kept with it, not in the chat.
     func writeReport(for month: DateInterval) {
         let key = MonthKey.key(for: month)
         startJob { assistant in
@@ -97,9 +101,17 @@ final class Assistant: ObservableObject {
                 instructions: AssistantInstructions.conversation(categories: assistant.ledger.categories),
                 history: [], message: AssistantInstructions.monthlyReport(for: key)
             )
-            let answer = try await assistant.converse(request)
-            assistant.change { $0.reports[key] = answer.text }
+            var visuals: [AssistantVisual] = []
+            let answer = try await assistant.converse(request) { visuals.append($0) }
+            assistant.change {
+                $0.reports[key] = answer.text
+                $0.reportVisuals[key] = visuals.isEmpty ? nil : visuals
+            }
         }
+    }
+
+    func reportVisuals(for month: DateInterval) -> [AssistantVisual] {
+        contents?.reportVisuals[MonthKey.key(for: month)] ?? []
     }
 
     func report(for month: DateInterval) -> String? {
@@ -130,8 +142,10 @@ final class Assistant: ObservableObject {
         ModelRoster(keys: keys).priorityClient(for: settings.models)
     }
 
-    private func converse(_ request: ConversationRequest) async throws -> PriorityClient.Answer {
+    /// Answers with every tool. What the display tools draw goes to `show`, or else into the chat.
+    private func converse(_ request: ConversationRequest, show: ((AssistantVisual) -> Void)? = nil) async throws -> PriorityClient.Answer {
         let display = DisplayTools { [weak self] visual in
+            if let show { return show(visual) }
             self?.append(ChatEntry(role: .visual, text: visual.title, visual: visual))
         }
         let sources: [ToolSource] = [LedgerTools(ledger: ledger), display] + (await hub.sources(for: settings.mcpServers))

@@ -110,6 +110,9 @@ struct MonthReportCard: View {
                     Button("Remove Report", systemImage: "xmark") { assistant.removeReport(for: month) }
                         .labelStyle(.iconOnly).buttonStyle(.borderless).help("Remove this month's report")
                 }
+                ForEach(Array(assistant.reportVisuals(for: month).enumerated()), id: \.offset) { _, visual in
+                    VisualCard(visual: visual)
+                }
                 MarkdownText(text: report).font(.callout)
             }
             .padding(10)
