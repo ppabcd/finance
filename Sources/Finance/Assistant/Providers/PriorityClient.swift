@@ -45,7 +45,8 @@ struct PriorityClient {
         if error is URLError { return true }
         guard let error = error as? AssistantError else { return false }
         switch error {
-        case .notConfigured, .unavailable, .refused, .insecureEndpoint, .contextTooLong: return true
+        case .notConfigured, .unavailable, .refused, .insecureEndpoint, .contextTooLong, .unsupportedLanguage:
+            return true
         case .provider(let status, _): return [401, 402, 403, 404, 408, 409, 429].contains(status) || status >= 500
         case .tooManySteps, .malformedReply: return false
         }

@@ -1,4 +1,5 @@
 import Foundation
+import NaturalLanguage
 #if canImport(FoundationModels)
 import FoundationModels
 #endif
@@ -22,6 +23,7 @@ struct AppleIntelligenceClient: LanguageModelClient {
         #if canImport(FoundationModels)
         guard #available(macOS 26, *) else { throw AssistantError.unavailable(Self.availability ?? "") }
         if let problem = Self.availability { throw AssistantError.unavailable(problem) }
+        try AppleLanguages.check(request.message)
         let all = await tools.definitions
         do {
             let bridged = all.map { AppleTool(definition: $0, tools: tools) }
@@ -41,6 +43,7 @@ struct AppleIntelligenceClient: LanguageModelClient {
         #if canImport(FoundationModels)
         guard #available(macOS 26, *) else { throw AssistantError.unavailable(Self.availability ?? "") }
         if let problem = Self.availability { throw AssistantError.unavailable(problem) }
+        try AppleLanguages.check(prompt)
         return try await AppleSession.respond(instructions: instructions, prompt: prompt, tools: [])
         #else
         throw AssistantError.unavailable(Self.availability ?? "")
@@ -54,6 +57,25 @@ struct AppleIntelligenceClient: LanguageModelClient {
         }
         guard !earlier.isEmpty else { return request.message }
         return "Conversation so far:\n" + earlier.joined(separator: "\n") + "\n\nOwner: " + request.message
+    }
+}
+
+/// Skips Apple Intelligence at once for text in a language it doesn't support, rather than
+/// waiting for its error. Short or unclear text is let through.
+enum AppleLanguages {
+    static func check(_ text: String) throws {
+        #if canImport(FoundationModels)
+        guard #available(macOS 26, *), let language = dominantLanguage(of: text) else { return }
+        let supported = SystemLanguageModel.default.supportedLanguages.compactMap { $0.languageCode?.identifier }
+        if !supported.isEmpty && !supported.contains(language) { throw AssistantError.unsupportedLanguage }
+        #endif
+    }
+
+    static func dominantLanguage(of text: String) -> String? {
+        let recognizer = NLLanguageRecognizer()
+        recognizer.processString(String(text.prefix(1000)))
+        guard let (language, confidence) = recognizer.languageHypotheses(withMaximum: 1).first, confidence > 0.6 else { return nil }
+        return Locale.Language(identifier: language.rawValue).languageCode?.identifier
     }
 }
 
@@ -77,8 +99,36 @@ private enum AppleSession {
         let session = LanguageModelSession(tools: tools, instructions: instructions)
         do {
             return try await session.respond(to: prompt).content
-        } catch LanguageModelSession.GenerationError.exceededContextWindowSize {
-            throw AssistantError.contextTooLong
+        } catch {
+            throw AppleErrors.mapped(error)
+        }
+    }
+}
+
+/// Apple's errors as the assistant's, so the priority list knows to move on. macOS 27 replaced
+/// GenerationError with LanguageModelError; both are read.
+@available(macOS 26, *)
+private enum AppleErrors {
+    static func mapped(_ error: Error) -> Error {
+        if #available(macOS 27, *), let modern = error as? LanguageModelError { return mapped(modern) }
+        guard let generation = error as? LanguageModelSession.GenerationError else { return error }
+        switch generation {
+        case .exceededContextWindowSize: return AssistantError.contextTooLong
+        case .unsupportedLanguageOrLocale: return AssistantError.unsupportedLanguage
+        case .rateLimited: return AssistantError.unavailable("Apple Intelligence is busy. Try again in a moment.")
+        case .guardrailViolation, .refusal: return AssistantError.refused("Apple Intelligence's safety checks stopped it.")
+        default: return error
+        }
+    }
+
+    @available(macOS 27, *)
+    private static func mapped(_ error: LanguageModelError) -> Error {
+        switch error {
+        case .contextSizeExceeded: return AssistantError.contextTooLong
+        case .unsupportedLanguageOrLocale: return AssistantError.unsupportedLanguage
+        case .rateLimited, .timeout: return AssistantError.unavailable("Apple Intelligence is busy. Try again in a moment.")
+        case .guardrailViolation, .refusal: return AssistantError.refused("Apple Intelligence's safety checks stopped it.")
+        default: return error
         }
     }
 }

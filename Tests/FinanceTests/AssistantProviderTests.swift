@@ -77,6 +77,8 @@ final class AssistantProviderTests: XCTestCase {
         }
         XCTAssertTrue(PriorityClient.shouldTryNext(after: URLError(.notConnectedToInternet)))
         XCTAssertTrue(PriorityClient.shouldTryNext(after: AssistantError.contextTooLong))
+        XCTAssertTrue(PriorityClient.shouldTryNext(after: AssistantError.unsupportedLanguage))
+        XCTAssertEqual(AppleLanguages.dominantLanguage(of: "Bulan ini pengeluaran saya paling banyak untuk apa saja ya?"), "id")
         let overflow: JSONValue = ["error": ["message": "prompt is too long: 250000 tokens > 200000 maximum"]]
         XCTAssertEqual(URLSessionJSONTransport.failure(status: 400, reply: overflow), .contextTooLong)
         XCTAssertEqual(URLSessionJSONTransport.failure(status: 400, reply: ["error": ["message": "bad"]]), .provider(status: 400, message: "bad"))

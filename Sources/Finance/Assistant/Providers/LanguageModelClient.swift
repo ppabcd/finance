@@ -23,6 +23,7 @@ enum AssistantError: LocalizedError, Equatable {
     case malformedReply
     case insecureEndpoint
     case contextTooLong
+    case unsupportedLanguage
 
     var errorDescription: String? {
         switch self {
@@ -36,6 +37,8 @@ enum AssistantError: LocalizedError, Equatable {
         case .contextTooLong: "That didn't fit in the model's memory (its context window). Ask about a narrower "
             + "period, clear the conversation, turn off MCP tools you don't need, or put a model with a "
             + "larger context first."
+        case .unsupportedLanguage: "Apple Intelligence doesn't support this language yet (Indonesian included). "
+            + "Put another model first in Settings → Assistant, or write in a language it supports."
         }
     }
 }
