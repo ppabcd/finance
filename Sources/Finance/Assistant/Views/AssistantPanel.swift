@@ -29,6 +29,7 @@ struct AssistantPanel: View {
             Spacer()
             Menu {
                 Button("Clear Conversation", action: assistant.clearConversation)
+                    .disabled(assistant.contents?.conversation.isEmpty ?? true)
                 Button("Assistant Settings…", action: navigation.openSettings)
             } label: {
                 Image(systemName: "ellipsis.circle")
@@ -103,8 +104,16 @@ struct MonthReportCard: View {
     var body: some View {
         if let report = assistant.report(for: month) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Report · \(month.start.formatted(.dateTime.month(.wide).year()))").font(.caption.bold())
-                Text(LocalizedStringKey(report)).font(.callout).textSelection(.enabled)
+                HStack {
+                    Text("Report · \(month.start.formatted(.dateTime.month(.wide).year()))").font(.caption.bold())
+                    Spacer()
+                    Button("Remove Report", systemImage: "xmark") { assistant.removeReport(for: month) }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless).help("Remove this month's report")
+                }
+                ForEach(Array(assistant.reportVisuals(for: month).enumerated()), id: \.offset) { _, visual in
+                    VisualCard(visual: visual)
+                }
+                MarkdownText(text: report).font(.callout)
             }
             .padding(10)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -125,7 +134,9 @@ struct ChatBubble: View {
             }
             .textSelection(.enabled)
         case .assistant:
-            Text(LocalizedStringKey(entry.text)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+            MarkdownText(text: entry.text)
+        case .visual:
+            if let visual = entry.visual { VisualCard(visual: visual) }
         case .activity:
             Text(entry.text).font(.caption).foregroundStyle(.secondary)
         }

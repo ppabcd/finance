@@ -18,7 +18,8 @@ final class MCPToolSource: ToolSource {
         tools.filter { !config.disabledTools.contains($0.name) }.map { tool in
             ToolDefinition(
                 name: ToolName.forMCP(server: config.name, tool: tool.name),
-                description: tool.description, inputSchema: tool.inputSchema,
+                description: "[MCP server \"\(config.name)\", outside Finance] " + tool.description,
+                inputSchema: tool.inputSchema,
                 isReadOnly: tool.isReadOnly, origin: config.name, originalName: tool.name
             )
         }

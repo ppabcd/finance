@@ -65,7 +65,13 @@ struct TransactionRow: View {
 
 enum MoneyText {
     static func formatted(_ money: Money) -> String {
-        money.amount.formatted(.currency(code: money.currency).locale(Locale(identifier: "id_ID")))
+        formatted(money, locale: .current)
+    }
+
+    /// In the owner's own number format; cents only when there are any.
+    static func formatted(_ money: Money, locale: Locale) -> String {
+        let isWhole = NSDecimalNumber(decimal: money.amount).doubleValue.truncatingRemainder(dividingBy: 1) == 0
+        return money.amount.formatted(.currency(code: money.currency).locale(locale).precision(.fractionLength(isWhole ? 0 : 2)))
     }
 
     /// Money in shows a plus, money out a minus.
