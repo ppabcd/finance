@@ -7,6 +7,13 @@ enum AssistantVisual: Codable, Equatable {
     case chart(ChartVisual)
     case stats(StatsVisual)
 
+    /// Good or bad for the owner, drawn green or red; nil is plain.
+    enum Tone: String, Codable, CaseIterable {
+        case positive
+        case negative
+        case neutral
+    }
+
     var title: String {
         switch self {
         case .table(let table): table.title
@@ -33,6 +40,14 @@ struct TableVisual: Codable, Equatable {
         self.rows = rows.prefix(Self.maxRows).map { row in
             Array(row.prefix(shown.count)) + Array(repeating: "", count: max(0, shown.count - row.count))
         }
+    }
+
+    /// A signed amount's colour: "+…" green, "-…" or "(…)" red, anything else plain.
+    static func tone(of cell: String) -> AssistantVisual.Tone? {
+        let trimmed = cell.trimmingCharacters(in: .whitespaces)
+        guard let value = VisualNumber.value(of: trimmed), value != 0 else { return nil }
+        if value < 0 { return .negative }
+        return trimmed.hasPrefix("+") ? .positive : nil
     }
 
     /// Whether a column holds numbers (amounts, counts), so it is right-aligned and sorts by value.
@@ -62,6 +77,7 @@ struct ChartVisual: Codable, Equatable {
         let value: Double
         /// Points sharing a series are drawn together (one line, one bar colour); nil for a single series.
         var series: String?
+        var tone: AssistantVisual.Tone?
     }
 
     static let maxPoints = 120
@@ -86,8 +102,10 @@ struct StatsVisual: Codable, Equatable {
         let label: String
         let value: String
         var note: String?
-        /// "up", "down" or nil: drawn as an arrow, green or red by the figure's own sense.
+        /// "up", "down" or nil: drawn as an arrow.
         var trend: String?
+        /// Whether this figure is good or bad news, which colours it.
+        var tone: AssistantVisual.Tone?
     }
 
     static let maxFigures = 8
@@ -122,18 +140,24 @@ enum VisualNumber {
         let isBracketed = cleaned.hasPrefix("(") && cleaned.hasSuffix(")")
         if isBracketed { cleaned = String(cleaned.dropFirst().dropLast()) }
         cleaned = cleaned.replacingOccurrences(of: "−", with: "-")
-        // Currency names and symbols at either end, and spaces or apostrophes used as grouping
-        cleaned = String(cleaned.drop(while: isAffix).reversed().drop(while: isAffix).reversed())
-        cleaned = cleaned.filter { !$0.isWhitespace && $0 != "'" && $0 != "’" && $0 != "%" }
+        // A currency code or symbol at either end, and spaces or apostrophes used as grouping
+        cleaned = withoutCurrency(cleaned)
         let isNegative = isBracketed || cleaned.hasPrefix("-")
-        cleaned = cleaned.drop(while: { $0 == "-" || $0 == "+" }).drop(while: isAffix).description
+        cleaned = withoutCurrency(String(cleaned.drop { $0 == "-" || $0 == "+" }))
+        cleaned = cleaned.filter { !$0.isWhitespace && $0 != "'" && $0 != "’" && $0 != "%" }
         guard !cleaned.isEmpty, cleaned.allSatisfy({ "0123456789.,".contains($0) }), cleaned.contains(where: \.isNumber),
               let number = Double(normalized(cleaned)) else { return nil }
         return isNegative ? -number : number
     }
 
-    private static func isAffix(_ character: Character) -> Bool {
-        character.isLetter || character.isCurrencySymbol || character.isWhitespace || character == "%"
+    /// Only currency codes ("IDR", "CHF"), "Rp" and currency symbols come off; other words ("3 Des")
+    /// mean the text isn't an amount.
+    private static let currency = try? NSRegularExpression(pattern: #"^(?:[A-Z]{3}|Rp|R\$|\p{Sc})\s*|\s*(?:[A-Z]{3}|\p{Sc})$"#)
+
+    private static func withoutCurrency(_ text: String) -> String {
+        let range = NSRange(text.startIndex..., in: text)
+        return currency?.stringByReplacingMatches(in: text, range: range, withTemplate: "")
+            .trimmingCharacters(in: .whitespaces) ?? text
     }
 
     /// "1.250.000,5" and "1,250,000.5" both become "1250000.5". With one kind of separator followed by

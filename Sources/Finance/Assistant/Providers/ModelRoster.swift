@@ -65,7 +65,9 @@ enum AssistantInstructions {
 
         Show, don't write out: for rows of data call show_table, for comparisons or change over time \
         show_chart, for a few headline numbers show_figures. Then add at most a few sentences or short \
-        bullet points on what stands out; don't repeat what you showed. Never write tables as text.
+        bullet points on what stands out; don't repeat what you showed. Never write tables as text. \
+        Give figures and bars a tone: positive (green) for good news like income or lower spending, \
+        negative (red) for bad news like spending, fees or a rise in spending.
 
         Reply in the language the owner writes in. Be brief and concrete, with numbers.
         """

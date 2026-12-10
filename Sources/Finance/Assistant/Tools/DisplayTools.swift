@@ -27,6 +27,7 @@ final class DisplayTools: ToolSource {
             "points": ["type": "array", "items": ["type": "object", "properties": [
                 "label": ["type": "string"], "value": ["type": "number"],
                 "series": ["type": "string", "description": "Only when comparing several series"],
+                "tone": ["type": "string", "enum": .array(AssistantVisual.Tone.allCases.map { .string($0.rawValue) }), "description": "positive = good for the owner (income, saving), drawn green; negative = bad (spending, fees, a rise in spending), drawn red"],
             ], "required": ["label", "value"]]],
             "unit": ["type": "string", "description": "e.g. IDR"],
         ], required: ["title", "kind", "points"])),
@@ -37,6 +38,7 @@ final class DisplayTools: ToolSource {
                 "label": ["type": "string"], "value": ["type": "string"],
                 "note": ["type": "string", "description": "e.g. vs last month"],
                 "trend": ["type": "string", "enum": ["up", "down"]],
+                "tone": ["type": "string", "enum": .array(AssistantVisual.Tone.allCases.map { .string($0.rawValue) }), "description": "positive = good for the owner (income, saving), drawn green; negative = bad (spending, fees, a rise in spending), drawn red"],
             ], "required": ["label", "value"]]],
         ], required: ["title", "figures"])),
     ] }
@@ -64,7 +66,8 @@ final class DisplayTools: ToolSource {
         default:
             let figures = (arguments["figures"]?.arrayValue ?? []).map { figure in
                 StatsVisual.Figure(label: Self.text(figure["label"] ?? ""), value: Self.text(figure["value"] ?? ""),
-                                   note: figure["note"]?.stringValue, trend: figure["trend"]?.stringValue)
+                                   note: figure["note"]?.stringValue, trend: figure["trend"]?.stringValue,
+                                   tone: figure["tone"]?.stringValue.flatMap(AssistantVisual.Tone.init(rawValue:)))
             }
             return .stats(try StatsVisual(title: title, figures: figures))
         }
@@ -73,7 +76,10 @@ final class DisplayTools: ToolSource {
     private static func point(_ value: JSONValue) -> ChartVisual.Point? {
         let number = value["value"]?.numberValue ?? value["value"]?.stringValue.flatMap(VisualNumber.value(of:))
         guard let number else { return nil }
-        return ChartVisual.Point(label: text(value["label"] ?? ""), value: number, series: value["series"]?.stringValue)
+        return ChartVisual.Point(
+            label: text(value["label"] ?? ""), value: number, series: value["series"]?.stringValue,
+            tone: value["tone"]?.stringValue.flatMap(AssistantVisual.Tone.init(rawValue:))
+        )
     }
 
     /// A cell as text, whether the model sent a string or a number.

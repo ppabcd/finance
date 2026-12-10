@@ -18,6 +18,21 @@ final class AssistantVisualTests: XCTestCase {
         XCTAssertTrue(tools.definitions.allSatisfy(\.isReadOnly))
     }
 
+    func testTonesColourGoodAndBadNews() throws {
+        XCTAssertEqual(TableVisual.tone(of: "+Rp1.000"), .positive)
+        XCTAssertEqual(TableVisual.tone(of: "-$12.50"), .negative)
+        XCTAssertEqual(TableVisual.tone(of: "(1,250)"), .negative)
+        XCTAssertNil(TableVisual.tone(of: "Rp1.000"))
+        XCTAssertNil(TableVisual.tone(of: "Food"))
+        let figures = try DisplayTools.visual(named: "show_figures", from: [
+            "title": "t", "figures": [["label": "Out", "value": "Rp1", "tone": "negative"], ["label": "In", "value": "Rp2", "tone": "odd"]],
+        ])
+        guard case .stats(let stats) = figures else { return XCTFail("no figures") }
+        XCTAssertEqual(stats.figures.map(\.tone), [.negative, nil])
+        let chart = AssistantVisual.chart(try ChartVisual(title: "c", kind: .bar, points: [.init(label: "a", value: 1)], unit: "IDR"))
+        XCTAssertEqual(VisualDetail.table(of: chart)?.columns, ["Label", "IDR"])
+    }
+
     func testChartsNeedAKindAndNumbers() throws {
         let chart = try DisplayTools.visual(named: "show_chart", from: [
             "title": "By month", "kind": "line", "points": [["label": "Jan", "value": 10], ["label": "Feb", "value": "Rp2.000"], ["label": "x"]],
@@ -47,6 +62,8 @@ final class AssistantVisualTests: XCTestCase {
         ]
         for (text, expected) in cases { XCTAssertEqual(VisualNumber.value(of: text), expected, text) }
         XCTAssertNil(VisualNumber.value(of: "N/A"))
+        XCTAssertNil(VisualNumber.value(of: "3 Des"))
+        XCTAssertNil(VisualNumber.value(of: "Dec 3"))
         XCTAssertNil(VisualNumber.value(of: "2026-12-10"))
     }
 

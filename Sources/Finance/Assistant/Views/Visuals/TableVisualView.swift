@@ -17,6 +17,7 @@ struct TableVisualView: View {
                     GridRow {
                         ForEach(row.indices, id: \.self) { column in
                             Text(row[column]).font(.caption.monospacedDigit())
+                                .foregroundStyle(VisualStyle.color(for: TableVisual.tone(of: row[column])))
                                 .gridColumnAlignment(table.isNumeric(column: column) ? .trailing : .leading)
                         }
                     }
