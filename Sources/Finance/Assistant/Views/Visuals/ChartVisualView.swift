@@ -13,15 +13,15 @@ struct ChartVisualView: View {
         .chartYAxis {
             AxisMarks { value in
                 AxisGridLine()
-                AxisValueLabel { Text(value.as(Double.self).map(Self.compact) ?? "") }
+                AxisValueLabel { Text(value.as(Double.self).map { Self.compact($0) } ?? "") }
             }
         }
         .chartLegend(hasSeries || chart.kind == .donut ? .visible : .hidden)
     }
 
-    /// 4000000 as "4 jt", 2500 as "2,5 rb": short enough for an axis.
-    static func compact(_ value: Double) -> String {
-        value.formatted(.number.notation(.compactName).locale(Locale(identifier: "id_ID")))
+    /// 4000000 as "4M" (or "4 jt", "4 Mio." in the owner's language): short enough for an axis.
+    static func compact(_ value: Double, locale: Locale = .current) -> String {
+        value.formatted(.number.notation(.compactName).locale(locale))
     }
 
     private var hasSeries: Bool {

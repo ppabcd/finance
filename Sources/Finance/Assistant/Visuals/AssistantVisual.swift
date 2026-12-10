@@ -114,29 +114,40 @@ enum VisualError: LocalizedError, Equatable {
     }
 }
 
-/// Reads "Rp1.250.000", "1,250,000.50", "-12.5%" or "42" as a number, for sorting and alignment.
+/// Reads an amount written in any common format as a number, for sorting and alignment:
+/// "Rp1.250.000", "$1,250.50", "€1.234,56", "1 234,56 €", "CHF 1'234.50", "(1,250)", "-12,5%".
 enum VisualNumber {
     static func value(of text: String) -> Double? {
         var cleaned = text.trimmingCharacters(in: .whitespaces)
-        for prefix in ["Rp", "IDR", "USD", "$", "+"] where cleaned.hasPrefix(prefix) {
-            cleaned = String(cleaned.dropFirst(prefix.count)).trimmingCharacters(in: .whitespaces)
-        }
-        cleaned = cleaned.replacingOccurrences(of: "−", with: "-").replacingOccurrences(of: "%", with: "")
-        guard !cleaned.isEmpty, cleaned.allSatisfy({ "0123456789.,-".contains($0) }) else { return nil }
-        return Double(normalized(cleaned))
+        let isBracketed = cleaned.hasPrefix("(") && cleaned.hasSuffix(")")
+        if isBracketed { cleaned = String(cleaned.dropFirst().dropLast()) }
+        cleaned = cleaned.replacingOccurrences(of: "−", with: "-")
+        // Currency names and symbols at either end, and spaces or apostrophes used as grouping
+        cleaned = String(cleaned.drop(while: isAffix).reversed().drop(while: isAffix).reversed())
+        cleaned = cleaned.filter { !$0.isWhitespace && $0 != "'" && $0 != "’" && $0 != "%" }
+        let isNegative = isBracketed || cleaned.hasPrefix("-")
+        cleaned = cleaned.drop(while: { $0 == "-" || $0 == "+" }).drop(while: isAffix).description
+        guard !cleaned.isEmpty, cleaned.allSatisfy({ "0123456789.,".contains($0) }), cleaned.contains(where: \.isNumber),
+              let number = Double(normalized(cleaned)) else { return nil }
+        return isNegative ? -number : number
     }
 
-    /// "1.250.000,5" (Indonesian) and "1,250,000.5" (English) both become "1250000.5".
+    private static func isAffix(_ character: Character) -> Bool {
+        character.isLetter || character.isCurrencySymbol || character.isWhitespace || character == "%"
+    }
+
+    /// "1.250.000,5" and "1,250,000.5" both become "1250000.5". With one kind of separator followed by
+    /// exactly three digits ("1.250", "1,250") it is read as grouping, as most amounts are whole.
     private static func normalized(_ text: String) -> String {
         let lastDot = text.lastIndex(of: "."), lastComma = text.lastIndex(of: ",")
-        let decimalIsComma: Bool = switch (lastDot, lastComma) {
+        let commaIsDecimal: Bool = switch (lastDot, lastComma) {
         case let (dot?, comma?): comma > dot
-        case (nil, let comma?): text[comma...].count != 4
+        case (nil, let comma?): text.filter { $0 == "," }.count == 1 && text[comma...].count != 4
         case (let dot?, nil): text.filter { $0 == "." }.count > 1 || text[dot...].count == 4
         default: false
         }
-        let grouping: Character = decimalIsComma ? "." : ","
+        let grouping: Character = commaIsDecimal ? "." : ","
         let stripped = text.filter { $0 != grouping }
-        return decimalIsComma ? stripped.replacingOccurrences(of: ",", with: ".") : stripped
+        return commaIsDecimal ? stripped.replacingOccurrences(of: ",", with: ".") : stripped
     }
 }

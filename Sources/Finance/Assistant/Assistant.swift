@@ -65,8 +65,14 @@ final class Assistant: ObservableObject {
         change { edit(&$0.settings) }
     }
 
+    /// Empties the conversation, stopping an answer under way so it can't land in the cleared chat.
     func clearConversation() {
+        if isWorking { stop() }
         change { $0.conversation = [] }
+    }
+
+    func removeReport(for month: DateInterval) {
+        change { $0.reports[MonthKey.key(for: month)] = nil }
     }
 
     func send(_ message: String) {

@@ -34,8 +34,28 @@ final class AssistantVisualTests: XCTestCase {
         XCTAssertEqual(VisualNumber.value(of: "12,5%"), 12.5)
         XCTAssertEqual(VisualNumber.value(of: "−2.500"), -2500)
         XCTAssertNil(VisualNumber.value(of: "Food"))
-        XCTAssertEqual(ChartVisualView.compact(4_000_000).filter { !$0.isWhitespace }, "4jt")
+        XCTAssertEqual(ChartVisualView.compact(4_000_000, locale: Locale(identifier: "id_ID")).filter { !$0.isWhitespace }, "4jt")
+        XCTAssertEqual(ChartVisualView.compact(4_000_000, locale: Locale(identifier: "en_US")), "4M")
         XCTAssertEqual(try TableVisual(title: "", columns: ["a", "b"], rows: [["x, y", "1"]]).csv, "a,b\n\"x, y\",1")
+    }
+
+    func testAmountsFromOtherRegionsReadTheSame() {
+        let cases: [(String, Double)] = [
+            ("$1,250.50", 1250.5), ("€1.234,56", 1234.56), ("1 234,56 €", 1234.56), ("1\u{202F}234,56\u{00A0}€", 1234.56),
+            ("CHF 1'234.50", 1234.5), ("¥1,000", 1000), ("-$12.50", -12.5), ("(1,250)", -1250), ("₹1,25,000", 125_000),
+            ("USD 3", 3), ("12.5%", 12.5),
+        ]
+        for (text, expected) in cases { XCTAssertEqual(VisualNumber.value(of: text), expected, text) }
+        XCTAssertNil(VisualNumber.value(of: "N/A"))
+        XCTAssertNil(VisualNumber.value(of: "2026-12-10"))
+    }
+
+    func testMoneyFollowsTheOwnersRegion() {
+        let rupiah = Money(amount: 1_250_000, currency: "IDR")
+        XCTAssertTrue(MoneyText.formatted(rupiah, locale: Locale(identifier: "en_US")).contains("1,250,000"))
+        XCTAssertTrue(MoneyText.formatted(rupiah, locale: Locale(identifier: "id_ID")).contains("1.250.000"))
+        XCTAssertTrue(MoneyText.formatted(Money(amount: 12.5, currency: "EUR"), locale: Locale(identifier: "de_DE")).contains("12,50"))
+        XCTAssertTrue(AssistantInstructions.conversation(categories: [], locale: Locale(identifier: "en_US")).contains("1,250,000"))
     }
 
     func testMarkdownRepliesBecomeBlocksAndTables() {
