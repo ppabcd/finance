@@ -3,7 +3,7 @@ import Foundation
 /// Any provider with an OpenAI-style Chat Completions endpoint: OpenAI, DeepSeek, OpenRouter,
 /// Ollama, or another the owner names.
 struct OpenAICompatibleClient: LanguageModelClient {
-    static let maxSteps = 12
+    static let maxSteps = 30
 
     let apiKey: String?
     let model: String

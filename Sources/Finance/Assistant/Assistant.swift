@@ -10,6 +10,8 @@ final class Assistant: ObservableObject {
     @Published private(set) var isWorking = false
     /// When the job under way began, for the panel's elapsed time.
     @Published private(set) var startedWorking: Date?
+    /// A long job's progress, e.g. "Categorizing: 120 done, 80 to go".
+    @Published var progress: String?
     @Published private(set) var failure: String?
     let toolBox = ToolBox()
     let hub = MCPHub()
@@ -59,6 +61,7 @@ final class Assistant: ObservableObject {
         toolBox.cancelPending()
         isWorking = false
         startedWorking = nil
+        progress = nil
     }
 
     func update(_ edit: (inout AssistantSettings) -> Void) {
@@ -135,6 +138,7 @@ final class Assistant: ObservableObject {
             guard !Task.isCancelled else { return }
             isWorking = false
             startedWorking = nil
+            progress = nil
         }
     }
 

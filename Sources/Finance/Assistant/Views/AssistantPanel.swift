@@ -66,7 +66,7 @@ struct AssistantPanel: View {
                 .help("Write a report for the month the ledger shows")
             Button("Categorize", action: assistant.categorizeUncategorized)
                 .help("Give every transaction without a category one of yours")
-            Button("Read Unread", action: assistant.readUnreadReceipts)
+            Button("Read Unread") { assistant.readUnreadReceipts() }
                 .help("Let the model read receipts no template could read")
             Spacer()
         }
