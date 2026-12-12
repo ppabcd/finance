@@ -1,0 +1,3 @@
+// Signing for device builds. ./generate.sh writes Signing.local.xcconfig (git-ignored) with
+// DEVELOPMENT_TEAM read from SIGNING_TEAM_ID in ../signing.local. Simulator builds need neither.
+#include? "Signing.local.xcconfig"

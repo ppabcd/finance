@@ -65,7 +65,9 @@ templates fix older receipts too (the ↻ button reads every stored receipt agai
   authentication, the authentication header, which has addresses but no mail content) can appear in
   your own Worker logs.
 - **What the Worker keeps besides.** The two sender lists (your forwarding Gmail accounts, your banks'
-  receipt senders), your Mac's public key and a SHA-256 hash of its device token.
+  receipt senders), your Mac's public key and a SHA-256 hash of its device token. With more devices
+  paired: each one's name, platform, token hash and when it was added and last seen, plus the sync
+  records (below), which are ciphertext under ids it can't read.
 - **On the Mac.** The ledger is one file, `~/Library/Application Support/Finance/ledger.sealed`,
   encrypted with AES-256-GCM under a key kept in the login Keychain. The relay's private key and device
   token are in the Keychain too. The file alone (a backup, another user) reveals nothing.
@@ -134,6 +136,34 @@ throwaway ledger (temporary file, key in memory):
 swift run Finance --simulate-receipt templates/id/blu/fixtures/qris.receipt.json
 ```
 
+## iOS
+
+An iPhone app (iOS 17+, bundle ID `id.rezajuliandri.finance.ios`) lives in [`ios/`](ios/). It
+compiles the platform-neutral parts of `Sources/Finance` (ledger, templates, relay protocol, Keychain,
+lock) together with its own SwiftUI screens in `ios/Sources`, in the same module. The Xcode project
+is generated from `ios/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) and is not
+committed:
+
+```sh
+brew install xcodegen
+ios/generate.sh       # writes ios/FinanceiOS.xcodeproj (git-ignored)
+xcodebuild -project ios/FinanceiOS.xcodeproj -scheme FinanceiOS -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
+python3 tools/strict_check_swift.py ios   # same strict rules for ios/Sources
+```
+
+Simulator builds need no signing. For a device, `generate.sh` reads `SIGNING_TEAM_ID` from
+`signing.local` and writes it to `ios/Signing.local.xcconfig` (git-ignored), so the team ID is never
+committed. On the simulator, enroll Face ID (Features → Face ID) to get past the lock.
+
+The iPhone shows the ledger (months, days, details, categories, own transfers, delete), locks with
+Face ID or the passcode whenever it leaves the screen, and keeps the ledger in the same sealed file
+under complete file protection. It takes pending receipts off the relay when it comes to the
+foreground and holds the relay's WebSocket open only while it is in front: no background modes.
+Relay and Cloudflare setup, Gmail setup, bank choice, receipt import and the assistant are Mac-only.
+Pairing with the Mac (a QR code) and ledger sync are on their way; the pairing screen is already
+there.
+
 ## First-run setup
 
 1. **Relay** (Settings → Relay → Set Up with Cloudflare…). Enter your domain, the relay address
@@ -157,6 +187,15 @@ swift run Finance --simulate-receipt templates/id/blu/fixtures/qris.receipt.json
    Filters → Import filters. From then on, receipts from the chosen banks are forwarded.
 
 The sender lists can be changed any time from the app, with only the Mac's device token.
+
+### Devices and sync
+
+A paired device shows a QR code with a one-time pairing code; the new device registers with it
+(`POST /v1/devices`) and gets its own token, so it can be removed on its own (`DELETE /v1/devices/<id>`)
+without touching the others. Codes last 10 minutes and work once; at most 3 are outstanding and at
+most 10 devices besides the first Mac. Every device can take receipts, and the ledger is kept in step
+through `/v1/sync`: encrypted records with a version number each, where a write only lands on the
+version its device last saw, and the others are told over their open connection to pull.
 
 ### Keeping the relay up to date
 

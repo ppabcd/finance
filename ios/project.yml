@@ -1,0 +1,96 @@
+# The Finance iPhone app. Generated into FinanceiOS.xcodeproj (git-ignored) by ./generate.sh.
+#
+# It compiles the platform-neutral parts of Sources/Finance directly, in the same module as the
+# iOS-only sources in ios/Sources, so nothing in the shared code needs to become `public`.
+# Only folders listed here are compiled: Mac-only code (AppKit windows and menu bar, Cloudflare
+# setup, Gmail setup, receipt import, the assistant and its MCP servers) stays out.
+name: FinanceiOS
+options:
+  bundleIdPrefix: id.rezajuliandri.finance
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+configFiles:
+  Debug: Signing.xcconfig
+  Release: Signing.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  FinanceiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+      - path: ../Sources/Finance/Transactions/Model
+      - path: ../Sources/Finance/Transactions/Persistence
+      - path: ../Sources/Finance/Transactions/Reading
+      - path: ../Sources/Finance/Transactions/Templates
+      - path: ../Sources/Finance/Transactions/Relay
+        excludes:
+          - ReceiptImport.swift # NSOpenPanel
+      - path: ../Sources/Finance/Transactions/Views
+        excludes:
+          - TransactionListView.swift # Mac window: assistant, settings window, relay notices
+          - TransactionBanksView.swift # needs the Mac's RelayFeed
+      - path: ../Sources/Finance/Relay/Domain
+        excludes:
+          - RelayFeed.swift # NSWorkspace wake handling; iOS uses IOSRelayClient
+      - path: ../Sources/Finance/Relay/Mail
+      - path: ../Sources/Finance/Platform/KeychainItem.swift
+      - path: ../Sources/Finance/Platform/DeviceOwnerAuthenticator.swift
+      - path: ../Sources/Finance/App/Security/AppLock.swift
+      - path: ../Sources/Finance/App/Security/LockRequirementStore.swift
+      - path: ../Sources/Finance/App/Components/StatusMessageView.swift
+      # The platform-neutral sync engine; optional until it lands in Sources/Finance/Sync.
+      - path: ../Sources/Finance/Sync
+        optional: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.rezajuliandri.finance.ios
+        PRODUCT_NAME: Finance
+        PRODUCT_MODULE_NAME: Finance
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Finance
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Finance uses Face ID to unlock your ledger.
+        INFOPLIST_KEY_NSCameraUsageDescription: Finance uses the camera only to scan the pairing code your Mac shows.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Resources/FinanceiOS.entitlements
+    postCompileScripts:
+      - name: Bundle bank templates
+        basedOnDependencyAnalysis: false
+        script: |
+          # Same layout as build.sh: templates/<country>/<bank>/*.json, without test fixtures,
+          # so TemplateLibrary finds them under the bundle's resources.
+          set -euo pipefail
+          SOURCE="$SRCROOT/../templates"
+          DESTINATION="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/templates"
+          rm -rf "$DESTINATION"
+          cd "$SOURCE"
+          find . -path '*/fixtures' -prune -o -name '*.json' -print | while read -r template; do
+            mkdir -p "$DESTINATION/$(dirname "$template")"
+            cp "$template" "$DESTINATION/$template"
+          done
+schemes:
+  FinanceiOS:
+    build:
+      targets:
+        FinanceiOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -33,6 +33,8 @@ struct SettingsView: View {
                 .disabled(feed.state == .notConfigured)
             scrolling { TransactionBanksView() }.tabItem { Text("Banks") }
                 .disabled(feed.state == .notConfigured)
+            scrolling { DevicesSettingsView() }.tabItem { Text("Devices") }
+                .disabled(feed.state == .notConfigured)
             scrolling { CategoriesSettingsView() }.tabItem { Text("Categories") }
             scrolling { AssistantSettingsView() }.tabItem { Text("Assistant") }
             scrolling { MCPServersView() }.tabItem { Text("MCP") }

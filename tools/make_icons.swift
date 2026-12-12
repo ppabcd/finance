@@ -1,4 +1,5 @@
-// Draws the app icon (a bank card on a green tile) and writes Resources/AppIcon.icns and docs/icon.png.
+// Draws the app icon (a bank card on a green tile) and writes Resources/AppIcon.icns, docs/icon.png
+// and the iPhone app's ios/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png.
 // Usage: swift tools/make_icons.swift        (run from the repository root; needs iconutil)
 import AppKit
 
@@ -29,6 +30,26 @@ enum IconArtwork {
         drawCard(shadowScale: scale)
         NSGraphicsContext.restoreGraphicsState()
         return bitmap
+    }
+
+    /// The iPhone icon: the tile fills the whole square (iOS rounds the corners itself) and has no
+    /// alpha channel, as the App Store asks.
+    static func drawFullBleed(pixels: Int) -> CGImage {
+        let context = CGContext(
+            data: nil, width: pixels, height: pixels, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
+        )!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+        let scale = CGFloat(pixels) / tile.width
+        let transform = NSAffineTransform()
+        transform.scale(by: scale)
+        transform.translateX(by: -tile.minX, yBy: -tile.minY)
+        transform.concat()
+        NSGradient(starting: green, ending: deeperGreen)?.draw(in: tile, angle: -90)
+        drawCard(shadowScale: scale)
+        NSGraphicsContext.restoreGraphicsState()
+        return context.makeImage()!
     }
 
     private static func drawTile(shadowScale: CGFloat) {
@@ -93,5 +114,9 @@ guard iconutil.terminationStatus == 0 else { fatalError("iconutil failed") }
 
 try FileManager.default.createDirectory(atPath: "docs", withIntermediateDirectories: true)
 try writePNG(IconArtwork.draw(pixels: 512), to: "docs/icon.png")
-print("Wrote Resources/AppIcon.icns and docs/icon.png")
+
+let iPhoneIcon = "ios/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+let iPhoneBitmap = NSBitmapImageRep(cgImage: IconArtwork.drawFullBleed(pixels: 1024))
+try writePNG(iPhoneBitmap, to: iPhoneIcon)
+print("Wrote Resources/AppIcon.icns, docs/icon.png and \(iPhoneIcon)")
 exit(0)

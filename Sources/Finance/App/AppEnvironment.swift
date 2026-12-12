@@ -31,6 +31,7 @@ struct AppObjects {
     let cloudflareSetup: CloudflareSetupSession
     let navigation: AppNavigation
     let assistant: Assistant
+    let sync: LedgerSync
 }
 
 struct AppEnvironment: ViewModifier {
@@ -45,6 +46,7 @@ struct AppEnvironment: ViewModifier {
             .environmentObject(objects.cloudflareSetup)
             .environmentObject(objects.navigation)
             .environmentObject(objects.assistant)
+            .environmentObject(objects.sync)
             .environmentObject(objects.assistant.toolBox)
             .environmentObject(objects.assistant.hub)
     }

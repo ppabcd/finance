@@ -20,7 +20,10 @@ struct TransactionDetailView: View {
             }
         }
         .padding(16)
+        #if os(macOS)
+        // A sheet's size on the Mac; on iPhone the sheet takes the screen's width.
         .frame(minWidth: 460, idealWidth: 520, minHeight: 480, idealHeight: 620)
+        #endif
     }
 
     private var summary: some View {
