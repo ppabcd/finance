@@ -5,7 +5,7 @@ import Foundation
 /// while a view shows it: the main window and the menu bar glance each call `beginShowing` on
 /// appear and `endShowing` on disappear, and the list is dropped when neither shows it.
 @MainActor
-final class TransactionLedger: ObservableObject {
+final class TransactionLedger: ObservableObject, SyncedLedger {
     @Published private(set) var entries: [LedgerEntry] = []
     @Published private(set) var ownAccounts: [OwnAccount] = []
     @Published private(set) var categories: [String] = SpendingCategory.defaults
@@ -13,6 +13,8 @@ final class TransactionLedger: ObservableObject {
 
     /// Told after a new receipt is stored, e.g. so the assistant can categorize it.
     var onRecorded: () -> Void = {}
+    /// Told after every save of a local change, so sync can push it; not after `applySynced`.
+    var onSaved: () -> Void = {}
     private let vault: TransactionVault
     private let makeReader: () -> TransactionReader
     private var isShowing = false
@@ -177,9 +179,16 @@ final class TransactionLedger: ObservableObject {
         try save(contents)
     }
 
-    private func save(_ contents: LedgerContents) throws {
+    /// Stores contents merged from the owner's other devices. Doesn't tell `onSaved`, so what sync
+    /// brought in isn't pushed straight back.
+    func applySynced(_ contents: LedgerContents) throws {
         try vault.saveContents(contents)
         if isShowing { show(contents) }
+    }
+
+    private func save(_ contents: LedgerContents) throws {
+        try applySynced(contents)
+        onSaved()
     }
 
     private func show(_ contents: LedgerContents) {

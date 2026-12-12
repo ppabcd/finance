@@ -20,6 +20,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var popoverController: PopoverController?
     private var windowController: MainWindowController?
     private var lockFollower: AnyCancellable?
+    /// Kept for the app's lifetime: syncs the ledger again after the Mac wakes up.
+    private var wakeObserver: NSObjectProtocol?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         MainMenu.install(target: self)
@@ -35,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         windowController.show()
         lockFollower = Self.follow(objects.appLock, with: objects.assistant)
+        wakeObserver = Self.startSync(objects.sync)
         self.objects = objects
         self.popoverController = popoverController
         self.windowController = windowController
@@ -66,6 +69,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             store: AssistantVault(file: AssistantVault.standardFile), keys: KeychainAPIKeyStore(), ledger: ledger
         )
         ledger.onRecorded = { [weak assistant] in assistant?.ledgerDidRecord() }
+        let sync = LedgerSync(ledger: ledger)
+        ledger.onSaved = { [weak sync] in sync?.ledgerDidSave() }
+        feed.onSyncRequested = { [weak sync] in sync?.requestSync() }
         return AppObjects(
             appLock: AppLock(authenticator: DeviceOwnerAuthenticator()),
             feed: feed,
@@ -73,8 +79,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             relayUpdates: startRelayUpdates(for: feed),
             cloudflareSetup: CloudflareSetupSession(feed: feed),
             navigation: AppNavigation(),
-            assistant: assistant
+            assistant: assistant,
+            sync: sync
         )
+    }
+
+    /// Syncs the ledger with the owner's other devices now, every five minutes and after a wake.
+    /// A receipt simulation stays off the relay, so it doesn't sync either.
+    private static func startSync(_ sync: LedgerSync) -> NSObjectProtocol? {
+        #if DEBUG
+        guard ReceiptSimulation.requestedFiles(in: CommandLine.arguments).isEmpty else { return nil }
+        #endif
+        sync.start()
+        sync.syncPeriodically(every: 5 * 60)
+        return NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak sync] _ in
+            MainActor.assumeIsolated { sync?.start() }
+        }
     }
 
     /// Locking drops the assistant's conversation, settings and MCP servers along with the ledger.
