@@ -65,7 +65,9 @@ templates fix older receipts too (the ↻ button reads every stored receipt agai
   authentication, the authentication header, which has addresses but no mail content) can appear in
   your own Worker logs.
 - **What the Worker keeps besides.** The two sender lists (your forwarding Gmail accounts, your banks'
-  receipt senders), your Mac's public key and a SHA-256 hash of its device token.
+  receipt senders), your Mac's public key and a SHA-256 hash of its device token. With more devices
+  paired: each one's name, platform, token hash and when it was added and last seen, plus the sync
+  records (below), which are ciphertext under ids it can't read.
 - **On the Mac.** The ledger is one file, `~/Library/Application Support/Finance/ledger.sealed`,
   encrypted with AES-256-GCM under a key kept in the login Keychain. The relay's private key and device
   token are in the Keychain too. The file alone (a backup, another user) reveals nothing.
@@ -157,6 +159,15 @@ swift run Finance --simulate-receipt templates/id/blu/fixtures/qris.receipt.json
    Filters → Import filters. From then on, receipts from the chosen banks are forwarded.
 
 The sender lists can be changed any time from the app, with only the Mac's device token.
+
+### Devices and sync
+
+A paired device shows a QR code with a one-time pairing code; the new device registers with it
+(`POST /v1/devices`) and gets its own token, so it can be removed on its own (`DELETE /v1/devices/<id>`)
+without touching the others. Codes last 10 minutes and work once; at most 3 are outstanding and at
+most 10 devices besides the first Mac. Every device can take receipts, and the ledger is kept in step
+through `/v1/sync`: encrypted records with a version number each, where a write only lands on the
+version its device last saw, and the others are told over their open connection to pull.
 
 ### Keeping the relay up to date
 

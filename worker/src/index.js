@@ -4,12 +4,20 @@
 //            (transactions.js). It is reduced to its text, sealed for the Mac and kept ≤7 days or
 //            until the Mac acknowledges it. Gmail's forwarding confirmation is the one other mail
 //            let through: sealed whole, kept ≤10 minutes, so the app can show its code during setup.
-//   fetch(): the Mac's authenticated WebSocket (/v1/stream), the catch-up list (/v1/transactions),
-//            acknowledging a stored receipt (DELETE /v1/transactions/<id>) and the two sender
-//            lists (/v1/senders and /v1/transaction-senders, GET or PUT).
+//   fetch(): for any paired device (auth.js): the WebSocket (/v1/stream), the catch-up list
+//            (/v1/transactions), acknowledging a stored receipt (DELETE /v1/transactions/<id>), the
+//            two sender lists (/v1/senders and /v1/transaction-senders, GET or PUT), pairing and
+//            device management (/v1/pairings, /v1/devices; devices.js) and the sync record store
+//            (/v1/sync; sync.js). Registering a device (POST /v1/devices) needs a pairing code instead.
 // Mail is never stored or logged in readable form; only the sealed copy is.
 
 import { DurableObject } from "cloudflare:workers";
+import { DEVICE_HEADER, TOKEN_HASH_HEADER, authenticatedDevice, forwardedRequest } from "./auth.js";
+import {
+  createPairing, deviceForTokenHash, listDevices, noteDeviceSeen, registerDevice, removeDevice,
+} from "./devices.js";
+import { RequestError, readJsonBody } from "./requests.js";
+import { MAX_SYNC_BODY_BYTES, applyChanges, pullRecords, pullWindow, validChanges } from "./sync.js";
 import { bytesToLatin1, topmostAuthenticationResults } from "./mail.js";
 import { isGmailForwardingConfirmation, senderRejection, seededSenderList, validSenderList } from "./senders.js";
 import { sealForRecipient } from "./seal.js";
@@ -29,6 +37,9 @@ const SENDER_LISTS = {
   "transaction-senders": { binding: "TRANSACTION_SENDERS", storageKey: "transactionSenders", seedKey: "transactionSeededFrom" },
 };
 const DELIVERY_ID = /^[0-9a-f-]{36}$/;
+const MAX_REGISTRATION_BYTES = 4096;
+// Outside paths under /v1 the Worker passes on to the Durable Object, without the /v1.
+const RELAYED_PATH = /^\/v1\/(stream|transactions(\/.*)?|senders|transaction-senders|pairings|devices(\/[^/]+)?|sync)$/;
 
 export default {
   async email(message, env) {
@@ -56,29 +67,90 @@ export default {
   },
 
   async fetch(request, env) {
-    if (!(await isAuthorized(request, env))) return new Response("Unauthorized", { status: 401 });
-    const { pathname } = new URL(request.url);
-    if (pathname === "/v1/stream") return inbox(env).fetch(new Request("https://inbox/stream", request));
-    if (pathname.startsWith("/v1/transactions")) return inbox(env).fetch(new Request(`https://inbox${pathname.slice(3)}`, request));
-    if (pathname === "/v1/senders" || pathname === "/v1/transaction-senders") {
-      return inbox(env).fetch(new Request(`https://inbox${pathname.slice(3)}`, request));
+    const { pathname, search } = new URL(request.url);
+    // The pairing code in the body is the credential here; the Durable Object checks it.
+    if (pathname === "/v1/devices" && request.method === "POST") {
+      return inbox(env).fetch(forwardedRequest(request, "/devices", null));
     }
-    return new Response("Not found", { status: 404 });
+    const deviceId = await authenticatedDevice(request, env, inbox(env));
+    if (!deviceId) return new Response("Unauthorized", { status: 401 });
+    if (!RELAYED_PATH.test(pathname)) return new Response("Not found", { status: 404 });
+    return inbox(env).fetch(forwardedRequest(request, `${pathname.slice(3)}${search}`, deviceId));
   },
 };
 
 // One inbox per deployment: each owner runs their own Worker.
 export class ReceiptInbox extends DurableObject {
+  recentlySeen = new Map();
+
   async fetch(request) {
+    const deviceId = request.headers.get(DEVICE_HEADER);
+    try {
+      if (deviceId) await noteDeviceSeen(this.ctx.storage, deviceId, this.recentlySeen);
+      return await this.respond(request, deviceId);
+    } catch (error) {
+      if (error instanceof RequestError) return new Response(error.message, { status: error.status });
+      throw error;
+    }
+  }
+
+  async respond(request, deviceId) {
     const { pathname } = new URL(request.url);
     const name = pathname.slice(1);
-    if (pathname === "/stream") return this.openStream();
+    if (pathname === "/auth") return this.resolveDevice(request.headers.get(TOKEN_HASH_HEADER));
+    if (pathname === "/devices" && request.method === "POST") return this.register(request);
+    if (pathname === "/deliver") return this.deliver(await request.json());
+    if (SENDER_LISTS[name] && request.method === "GET") return Response.json(await this.senderList(name));
+    if (!deviceId) return new Response("Forbidden", { status: 403 });
+    if (pathname === "/stream") return this.openStream(deviceId);
     if (pathname === "/transactions" && request.method === "GET") return Response.json(await this.pending("transaction"));
     if (pathname.startsWith("/transactions/") && request.method === "DELETE") return this.acknowledge(name.split("/")[1]);
-    if (pathname === "/deliver") return this.deliver(await request.json());
     if (SENDER_LISTS[name] && request.method === "PUT") return this.replaceSenders(name, await request.json());
-    if (SENDER_LISTS[name] && request.method === "GET") return Response.json(await this.senderList(name));
+    return this.respondToDeviceOrSync(request, deviceId);
+  }
+
+  async respondToDeviceOrSync(request, deviceId) {
+    const { pathname, searchParams } = new URL(request.url);
+    const route = `${request.method} ${pathname.replace(/^\/devices\/.+$/, "/devices/<id>")}`;
+    if (route === "POST /pairings") return Response.json(await createPairing(this.ctx.storage, deviceId), { status: 201 });
+    if (route === "GET /devices") return Response.json(await listDevices(this.ctx.storage, deviceId));
+    if (route === "DELETE /devices/<id>") return this.unregister(pathname.split("/")[2]);
+    if (route === "GET /sync") return Response.json(await pullRecords(this.ctx.storage, pullWindow(searchParams)));
+    if (route === "POST /sync") return this.pushRecords(request, deviceId);
     return new Response("Not found", { status: 404 });
+  }
+
+  async resolveDevice(tokenHash) {
+    const id = await deviceForTokenHash(this.ctx.storage, tokenHash);
+    return id ? Response.json({ id }) : new Response("Unauthorized", { status: 401 });
+  }
+
+  async register(request) {
+    const body = await readJsonBody(request, MAX_REGISTRATION_BYTES, 400);
+    const primaryHash = (this.env.DEVICE_TOKEN_SHA256 ?? "").toLowerCase();
+    return Response.json({ id: await registerDevice(this.ctx.storage, body, primaryHash) }, { status: 201 });
+  }
+
+  async unregister(id) {
+    await removeDevice(this.ctx.storage, id);
+    this.recentlySeen.delete(id);
+    for (const socket of this.ctx.getWebSockets(id)) closeQuietly(socket, 1008, "Device removed");
+    return new Response(null, { status: 204 });
+  }
+
+  async pushRecords(request, deviceId) {
+    const changes = validChanges(await readJsonBody(request, MAX_SYNC_BODY_BYTES));
+    const { applied, conflicts, latest } = await applyChanges(this.ctx.storage, changes);
+    if (applied.length > 0) this.announceSync(latest, deviceId);
+    return Response.json({ applied, conflicts });
+  }
+
+  // The author already has its own changes; every other open device pulls.
+  announceSync(latest, authorId) {
+    const message = JSON.stringify({ kind: "sync", latest });
+    for (const socket of this.ctx.getWebSockets()) {
+      if (!this.ctx.getTags(socket).includes(authorId)) sendQuietly(socket, message);
+    }
   }
 
   // A new deploy carries the list the owner just entered: it replaces whatever an older deploy
@@ -108,9 +180,9 @@ export class ReceiptInbox extends DurableObject {
     return new Response(null, { status: 204 });
   }
 
-  async openStream() {
+  async openStream(deviceId) {
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server);
+    this.ctx.acceptWebSocket(server, [deviceId]);
     const pending = [...(await this.pending("confirmation")), ...(await this.pending("transaction"))];
     for (const delivery of pending) server.send(JSON.stringify(delivery));
     return new Response(null, { status: 101, webSocket: client });
@@ -123,7 +195,7 @@ export class ReceiptInbox extends DurableObject {
     await this.dropOldestBeyondLimit(kind);
     const alarm = await this.ctx.storage.getAlarm();
     if (alarm === null || delivery.expiresAt < alarm) await this.ctx.storage.setAlarm(delivery.expiresAt);
-    for (const socket of this.ctx.getWebSockets()) socket.send(JSON.stringify(delivery));
+    for (const socket of this.ctx.getWebSockets()) sendQuietly(socket, JSON.stringify(delivery));
     return new Response(null, { status: 204 });
   }
 
@@ -148,7 +220,7 @@ export class ReceiptInbox extends DurableObject {
     if (remaining.length > 0) await this.ctx.storage.setAlarm(Math.min(...remaining));
   }
 
-  webSocketMessage() {} // the Mac only listens
+  webSocketMessage() {} // devices only listen
 
   webSocketClose(socket) {
     socket.close(1000, "closing");
@@ -183,12 +255,21 @@ function inbox(env) {
   return env.INBOX.get(env.INBOX.idFromName("inbox"));
 }
 
-async function isAuthorized(request, env) {
-  const token = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (!token || typeof env.DEVICE_TOKEN_SHA256 !== "string") return false;
-  const presented = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
-  const expected = Uint8Array.from(env.DEVICE_TOKEN_SHA256.match(/../g) ?? [], (hex) => parseInt(hex, 16));
-  return presented.length === expected.length && crypto.subtle.timingSafeEqual(presented, expected);
+// A socket that is closing must not keep the others from hearing the news.
+function sendQuietly(socket, message) {
+  try {
+    socket.send(message);
+  } catch {
+    // Its device catches up from /v1/transactions or /v1/sync when it reconnects.
+  }
+}
+
+function closeQuietly(socket, code, reason) {
+  try {
+    socket.close(code, reason);
+  } catch {
+    // Already closed.
+  }
 }
 
 async function readRaw(stream) {
