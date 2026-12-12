@@ -11,6 +11,7 @@ struct SettingsScreen: View {
         NavigationStack {
             Form {
                 RelayStatusSection()
+                Section { SyncStatusRow() }
                 PairingSection()
                 LockSection()
                 ledgerSection

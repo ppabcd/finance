@@ -59,5 +59,6 @@ enum PhoneUnpairing {
     static func forgetKeys() throws {
         try RelayConfigVault().delete()
         try syncKeyItem.delete()
+        try EncryptedFileSyncStateStore(file: EncryptedFileSyncStateStore.standardFile).deleteState()
     }
 }
