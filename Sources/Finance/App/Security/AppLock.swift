@@ -1,4 +1,9 @@
+#if os(macOS)
 import AppKit
+#else
+import Combine
+import Foundation
+#endif
 
 /// Gates the ledger behind device-owner authentication, and locks again after idle time,
 /// sleep, screen lock or a user switch.
@@ -99,7 +104,9 @@ final class AppLock: ObservableObject {
         }
     }
 
+    /// On iOS the app locks when its scene leaves the foreground instead.
     private func observeLockTriggers() {
+        #if os(macOS)
         let workspace = NSWorkspace.shared.notificationCenter
         let triggers: [(NotificationCenter, Notification.Name)] = [
             (workspace, NSWorkspace.willSleepNotification),
@@ -113,5 +120,6 @@ final class AppLock: ObservableObject {
                 MainActor.assumeIsolated { self?.lock() }
             }
         }
+        #endif
     }
 }

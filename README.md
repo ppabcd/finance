@@ -134,6 +134,34 @@ throwaway ledger (temporary file, key in memory):
 swift run Finance --simulate-receipt templates/id/blu/fixtures/qris.receipt.json
 ```
 
+## iOS
+
+An iPhone app (iOS 17+, bundle ID `id.rezajuliandri.finance.ios`) lives in [`ios/`](ios/). It
+compiles the platform-neutral parts of `Sources/Finance` (ledger, templates, relay protocol, Keychain,
+lock) together with its own SwiftUI screens in `ios/Sources`, in the same module. The Xcode project
+is generated from `ios/project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) and is not
+committed:
+
+```sh
+brew install xcodegen
+ios/generate.sh       # writes ios/FinanceiOS.xcodeproj (git-ignored)
+xcodebuild -project ios/FinanceiOS.xcodeproj -scheme FinanceiOS -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO
+python3 tools/strict_check_swift.py ios   # same strict rules for ios/Sources
+```
+
+Simulator builds need no signing. For a device, `generate.sh` reads `SIGNING_TEAM_ID` from
+`signing.local` and writes it to `ios/Signing.local.xcconfig` (git-ignored), so the team ID is never
+committed. On the simulator, enroll Face ID (Features → Face ID) to get past the lock.
+
+The iPhone shows the ledger (months, days, details, categories, own transfers, delete), locks with
+Face ID or the passcode whenever it leaves the screen, and keeps the ledger in the same sealed file
+under complete file protection. It takes pending receipts off the relay when it comes to the
+foreground and holds the relay's WebSocket open only while it is in front: no background modes.
+Relay and Cloudflare setup, Gmail setup, bank choice, receipt import and the assistant are Mac-only.
+Pairing with the Mac (a QR code) and ledger sync are on their way; the pairing screen is already
+there.
+
 ## First-run setup
 
 1. **Relay** (Settings → Relay → Set Up with Cloudflare…). Enter your domain, the relay address
