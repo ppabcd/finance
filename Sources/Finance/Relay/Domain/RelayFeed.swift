@@ -29,6 +29,8 @@ final class RelayFeed: ObservableObject {
 
     /// Bank receipts, recorded by TransactionInbox.
     var onTransactionDelivery: ((RelayDelivery, RelayConfig) -> Void)?
+    /// Another device pushed ledger changes (`{"kind":"sync"}`).
+    var onSyncRequested: () -> Void = {}
 
     private let vault: RelayConfigVault
     private let session = URLSession(configuration: .ephemeral)
@@ -170,8 +172,17 @@ final class RelayFeed: ObservableObject {
 
     private func accept(_ message: URLSessionWebSocketTask.Message) {
         guard case .string(let text) = message, let link else { return }
+        let body = Data(text.utf8)
+        switch RelayMessageKind(message: body) {
+        case .delivery: acceptDelivery(body, from: link)
+        case .sync: onSyncRequested()
+        case .unknown: return
+        }
+    }
+
+    private func acceptDelivery(_ body: Data, from link: RelayLink) {
         do {
-            let delivery = try JSONDecoder().decode(RelayDelivery.self, from: Data(text.utf8))
+            let delivery = try JSONDecoder().decode(RelayDelivery.self, from: body)
             switch delivery.kind {
             case .transaction: onTransactionDelivery?(delivery, link.config)
             case .confirmation: add(try GmailConfirmation(delivery: delivery, privateKey: link.privateKey))
